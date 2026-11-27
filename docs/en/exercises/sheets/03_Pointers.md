@@ -1,5 +1,7 @@
 # 20 Exercises — Pointers, Functions & Procedures (Algo + C)
 
+> **Course prerequisites**: [7. Pointers and addresses](../../course/index.md#7-pointers-and-addresses) · [9. Dynamic allocation](../../course/index.md#9-dynamic-allocation) · [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [Cheat sheet — Pointers and memory](../../course/cheat-sheets/05-pointers-memory.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — Basic Pointer and Dereferencing

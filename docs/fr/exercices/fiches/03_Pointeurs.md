@@ -1,5 +1,7 @@
 # 20 Exercices — Pointeurs, Fonctions & Procédures (Algo + C)
 
+> **Prérequis du cours** : [7. Pointeurs et adresses](../../cours/index.md#7-pointeurs-et-adresses) · [9. Allocation dynamique](../../cours/index.md#9-allocation-dynamique) · [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [Aide-mémoire — Pointeurs et mémoire](../../cours/aide-memoire/05-pointeurs-memoire.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Pointeur de base et déréférencement

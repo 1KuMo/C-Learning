@@ -1,5 +1,7 @@
 # Tri, Recherche & Listes (Algo + C)
 
+> **Prérequis du cours** : [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [12. Listes chaînées](../../cours/index.md#12-listes-chainees) · [13. Recherche et tri](../../cours/index.md#13-recherche-et-tri) · [Aide-mémoire — Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Recherche séquentielle (index ou -1)

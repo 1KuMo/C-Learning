@@ -30,6 +30,8 @@ int main(void) {
 }
 ```
 
+> **Voir aussi** : [Aide-mémoire — Bases et types](aide-memoire/01-bases.md) · [Exercices — fiche 1](../exercices/fiches/01_Variables_Si_Boucles.md).
+
 ## 1. Variables, types et expressions
 
 Une variable possède un type, un nom, une valeur et une durée de vie. En C, les types courants sont `char`, `int`, `long`, `float`, `double` et les types dérivés. Utiliser `sizeof(type)` pour connaître la taille en octets (elle dépend de la plateforme).
@@ -65,6 +67,12 @@ Formats fréquents : `%d` / `%i` int, `%u` unsigned, `%ld` long, `%f` float/doub
 
 Attention à la division entière : `7 / 2` vaut `3`; `7.0 / 2` vaut `3.5`. Éviter les dépassements d'entiers et les divisions par zéro. Les priorités peuvent être rendues explicites avec des parenthèses.
 
+!!! warning "Erreur fréquente — `=` ou `==`"
+    `if (x = 3)` affecte 3 puis teste la valeur ; utilisez `if (x == 3)` pour comparer.
+    Avec `scanf`, oublier `&` écrit à une adresse invalide : `scanf("%d", &x)`.
+
+> **Voir aussi** : [Aide-mémoire — Bases et types](aide-memoire/01-bases.md) · [Exercices — fiche 1](../exercices/fiches/01_Variables_Si_Boucles.md).
+
 ## 2. Conditions et boucles
 
 ```c
@@ -83,6 +91,8 @@ do { /* corps exécuté au moins une fois */ } while (condition);
 `break` quitte la boucle ou le switch courant; `continue` passe à l'itération suivante. Vérifier les conditions d'arrêt pour éviter les boucles infinies.
 
 [Fiche d'exercices — Variables, conditions et boucles](../exercices/fiches/01_Variables_Si_Boucles.md)
+
+> **Voir aussi** : [Aide-mémoire — Conditions et boucles](aide-memoire/02-controle.md).
 
 ## 3. Algorithmes élémentaires
 
@@ -111,6 +121,8 @@ void swap_int(int *a, int *b) {
 
 Le dernier chiffre d'un entier positif est `n % 10`; retirer ce chiffre avec `n /= 10`. Prévoir le cas zéro et les nombres négatifs, notamment `INT_MIN` qui ne peut pas être simplement nié dans un `int`.
 
+> **Voir aussi** : [Aide-mémoire — Conditions et boucles](aide-memoire/02-controle.md) · [Exercices — fiche 1](../exercices/fiches/01_Variables_Si_Boucles.md).
+
 ## 4. Tableaux
 
 Un tableau statique contient des éléments du même type contigus en mémoire. Ses indices vont de `0` à `n-1`.
@@ -132,6 +144,11 @@ void print_array(const int a[], size_t n);
 int matrix[2][3] = {{1,2,3},{4,5,6}};
 ```
 Parcours : boucle sur les lignes, puis les colonnes. En mémoire, un tableau C est rangé en ordre row-major (ligne par ligne). Pour une matrice carrée aplatie de dimension `N`, l'élément `(i,j)` correspond à `a[i * N + j]`.
+
+!!! warning "Erreur fréquente — indice hors limites"
+    Un tableau de `n` éléments va de `t[0]` à `t[n - 1]`. `t[n]` est hors limites ; la boucle doit utiliser `i < n`.
+
+> **Voir aussi** : [Aide-mémoire — Tableaux et chaînes](aide-memoire/03-tableaux-chaines.md) · [Exercices — fiche 1](../exercices/fiches/01_Variables_Si_Boucles.md).
 
 ## 5. Fonctions et procédures
 
@@ -159,6 +176,8 @@ Toujours vérifier les préconditions (par exemple `n > 0` et pointeurs valides)
 
 [Fiche d'exercices — Fonctions](../exercices/fiches/02_Fonctions.md)
 
+> **Voir aussi** : [Aide-mémoire — Fonctions et récursivité](aide-memoire/04-fonctions-recursivite.md).
+
 ## 6. Récursivité
 
 Une fonction récursive s'appelle elle-même. Elle doit avoir :
@@ -173,6 +192,8 @@ unsigned long long factorial(unsigned n) {
 }
 ```
 Avec un `unsigned long long` de 64 bits, seules les factorielles de 0 à 20 sont représentables ; rejeter les valeurs supérieures ou utiliser une représentation plus grande. L'arithmétique non signée fonctionne modulo la plage du type. La récursion consomme la pile d'appels. Une profondeur trop grande peut épuiser la pile. Fibonacci naïf illustre la récursion, mais sa version récursive simple est très coûteuse; une version itérative est préférable pour calculer efficacement.
+
+> **Voir aussi** : [Aide-mémoire — Fonctions et récursivité](aide-memoire/04-fonctions-recursivite.md) · [Exercices — fiche 2](../exercices/fiches/02_Fonctions.md).
 
 ## 7. Pointeurs et adresses
 
@@ -203,6 +224,8 @@ for (size_t i = 0; i < n; ++i, ++p) { /* lire *p */ }
 
 [Fiche d'exercices — Pointeurs](../exercices/fiches/03_Pointeurs.md)
 
+> **Voir aussi** : [Aide-mémoire — Pointeurs et mémoire](aide-memoire/05-pointeurs-memoire.md).
+
 ## 8. Chaînes de caractères
 
 Une chaîne C est un tableau de `char` terminé par `\0`. Sa capacité doit inclure ce caractère terminal.
@@ -218,6 +241,8 @@ char line[128];
 if (fgets(line, sizeof line, stdin) != NULL) { /* traiter */ }
 ```
 Attention : `fgets` peut conserver le `\n`; la ligne peut être tronquée si le tampon est trop petit. Les chaînes manipulées en place peuvent utiliser deux pointeurs : lecture et écriture, avec l'écriture toujours à une position ≤ lecture.
+
+> **Voir aussi** : [Aide-mémoire — Tableaux et chaînes](aide-memoire/03-tableaux-chaines.md) · [Exercices — fiche 2](../exercices/fiches/02_Fonctions.md).
 
 ## 9. Allocation dynamique
 
@@ -255,6 +280,11 @@ Inclure `<stdlib.h>` et `<stdint.h>`. Mettre à jour la taille/capacité logique
 
 Un tableau dynamique à deux dimensions peut être représenté par un tableau de pointeurs (allocations séparées) ou par un bloc contigu. Le bloc contigu simplifie la libération et la localité mémoire.
 
+!!! warning "Erreur fréquente — `realloc`"
+    `p = realloc(p, n)` perd l’ancien bloc si l’allocation échoue. Utilisez un pointeur temporaire, traitez `n == 0` et vérifiez le débordement de `n * sizeof *p`.
+
+> **Voir aussi** : [Aide-mémoire — Pointeurs et mémoire](aide-memoire/05-pointeurs-memoire.md) · [Exercices — fiche 3](../exercices/fiches/03_Pointeurs.md).
+
 ## 10. Structures et `typedef`
 
 Une structure regroupe des champs de types différents.
@@ -271,6 +301,8 @@ Accéder aux champs avec `s.grade`; via un pointeur, utiliser `p->grade` (équiv
 Structures courantes en exercices : point, rectangle, complexe, fraction, date, temps, étudiant, livre, compte, statistiques. Vérifier les invariants (ex. dénominateur non nul pour une fraction, solde et montants cohérents).
 
 [Fiche d'exercices — Structures](../exercices/fiches/04_Fonctions-Structures.md)
+
+> **Voir aussi** : [Aide-mémoire — Structures et callbacks](aide-memoire/06-structures-callbacks.md).
 
 ## 11. Fonctions de bibliothèque, callbacks et `qsort`
 
@@ -292,6 +324,11 @@ int compare_ints(const void *a, const void *b) {
 Le comparateur retourne un nombre négatif, zéro ou positif. Ne pas retourner `x-y` pour des valeurs extrêmes. Pour ordre décroissant, inverser la logique de comparaison sans risque de débordement.
 
 [Fiche d'exercices — Callbacks et qsort](../exercices/fiches/03_Pointeurs.md)
+
+!!! warning "Erreur fréquente — comparateur `qsort`"
+    Ne retournez pas `a - b` : le résultat peut déborder. Comparez avec `(a > b) - (a < b)` et castez les `const void *`.
+
+> **Voir aussi** : [Aide-mémoire — Structures et callbacks](aide-memoire/06-structures-callbacks.md).
 
 ## 12. Listes chaînées
 
@@ -315,6 +352,8 @@ typedef struct Node {
 Les fonctions qui modifient la tête doivent recevoir `Node **head` ou retourner la nouvelle tête. Ne jamais utiliser un nœud après `free`.
 
 [Fiche d'exercices — Listes chaînées](../exercices/fiches/06_Tri-Recherche-Listes.md)
+
+> **Voir aussi** : [Aide-mémoire — Listes, recherche et tri](aide-memoire/07-listes-tri-recherche.md).
 
 ## 13. Recherche et tri
 
@@ -340,6 +379,8 @@ Les fonctions qui modifient la tête doivent recevoir `Node **head` ou retourner
 
 [Fiche d'exercices — Tri et recherche](../exercices/fiches/06_Tri-Recherche-Listes.md)
 
+> **Voir aussi** : [Aide-mémoire — Listes, recherche et tri](aide-memoire/07-listes-tri-recherche.md).
+
 ## 14. Fichiers
 
 Les flux standard : `stdin`, `stdout`, `stderr`. Un fichier se manipule avec `FILE *` et `fopen`.
@@ -361,68 +402,28 @@ Modes : `r` lecture, `w` écriture/écrasement, `a` ajout; suffixe `b` pour bina
 
 [Fiche d'exercices — Fichiers](../exercices/fiches/05_Fichiers.md)
 
-## 15. Checklist : domaines couverts
+!!! warning "Erreur fréquente — `feof`"
+    `while (!feof(f))` traite une lecture échouée. Utilisez `while (fgets(line, sizeof line, f) != NULL)` et vérifiez le résultat de `fopen`.
 
-- [x] Variables, conversions, expressions, I/O, conditions, boucles
-- [x] Tableaux 1D/2D, somme, moyenne, min/max, matrice, trace/transposition
-- [x] Fonctions, procédures, paramètres de sortie, récursivité
-- [x] Pointeurs, pointeurs doubles, `const`, arithmétique, callbacks
-- [x] Chaînes, longueur, copie, recherche, tokenisation, manipulation en place
-- [x] Allocation, réallocation, libération, tableaux dynamiques
-- [x] Structures, tableaux de structures, pointeurs sur structures
-- [x] Listes chaînées : opérations, fusion, inversion, cycle
-- [x] Recherche, tris, sélection, déduplication
-- [x] Fichiers texte et binaires, CSV simple, copie, transformation, statistiques
+> **Voir aussi** : [Aide-mémoire — Fichiers et erreurs](aide-memoire/08-fichiers-erreurs.md).
 
+## Annexes
 
-## 16. Exercices de calcul et de chaînes à connaître
+Les listes de vérification détaillées et les catalogues d’exercices sont regroupés dans l’[annexe](annexe/index.md).
 
-### PGCD, PPCM et nombres premiers
+## Glossaire express
 
-Le PGCD peut se calculer par l'algorithme d'Euclide : tant que `b != 0`, remplacer `(a,b)` par `(b,a%b)`. Le dernier `a` non nul est le PGCD. Le PPCM (si les valeurs sont traitées sans débordement) est `a / pgcd(a,b) * b` ; diviser avant de multiplier réduit le risque de dépassement.
+Les termes soulignés dans cette page ont une définition au survol. La [fiche complète](../glossaire/index.md) donne un exemple et le chapitre associé.
 
-Pour tester la primalité de `n`, traiter les cas `n < 2`, puis essayer les diviseurs tant que `d <= n / d`, en partant de 2 (évite le débordement de multiplication). Le prochain premier consiste à avancer et retester.
-
-### Racines d'un trinôme
-
-Pour `ax² + bx + c = 0`, si `a == 0`, traiter une équation linéaire. Sinon calculer `Δ = b² - 4ac`. `Δ > 0` donne deux racines réelles, `Δ == 0` une racine double, `Δ < 0` aucune racine réelle. Vérifier les divisions et les limites numériques.
-
-### Variance et écart-type
-
-Pour une population de `n` valeurs, la moyenne est `μ = Σxᵢ/n`; la variance population est `Σ(xᵢ-μ)²/n`, et l'écart-type est la racine carrée de la variance. Une formule en deux passes est simple à comprendre. Pour de grandes données ou valeurs très proches, une méthode numérique plus stable peut être préférable.
-
-### Palindrome et inversion de chaîne
-
-Comparer les caractères depuis les deux extrémités en progressant vers le centre. Si l'exercice ignore espaces et casse, normaliser chaque caractère avant comparaison. Pour inverser en place, échanger les caractères aux extrémités jusqu'à ce que les curseurs se croisent; la chaîne doit être modifiable.
-
-[Fiche d'exercices — Calculs et chaînes](../exercices/fiches/01_Variables_Si_Boucles.md)
-
-## 17. Structures courantes : règles et validations
-
-- **Point / rectangle / cercle / boîte** : calculs géométriques; vérifier dimensions et rayons non négatifs.
-- **Complexe** : addition champ par champ; module `sqrt(re*re + im*im)`.
-- **Fraction** : dénominateur non nul; normaliser avec PGCD; garder un signe cohérent (par exemple dénominateur positif).
-- **Date** : tester année bissextile; valider le nombre de jours du mois; calculer le jour de l'année par somme des mois précédents.
-- **Temps** : normaliser secondes/minutes en reportant les dépassements; définir si les heures sont modulo 24.
-- **RGB** : chaque canal sur 8 bits est compris entre 0 et 255 (`unsigned char` n'a pas nécessairement 8 bits ; utiliser `uint8_t` si disponible ou valider la plage); conversion en gris doit préciser la formule/approximation utilisée.
-- **Polynôme** : évaluer `a*x*x + b*x + c`.
-- **Statistiques** : calculer min/max/moyenne/variance en parcourant les données et traiter `n == 0`.
-- **Compte bancaire** : vérifier montants positifs, fonds suffisants pour retrait, et succès/échec clairement signalé. Pour de vrais montants monétaires, éviter les calculs naïfs en `double`.
-
-## 18. Matrices et tableaux dynamiques : opérations supplémentaires
-
-La trace d'une matrice carrée est la somme de sa diagonale `A[i][i]`. La transposition échange `A[i][j]` avec `A[j][i]` pour `j > i` dans une matrice carrée en place. Le produit matrice-vecteur calcule chaque ligne par somme des produits. Pour une matrice aplatie, toujours utiliser une formule d'indexation unique et documenter la dimension.
-
-Pour `push_back` sur un tableau dynamique, si la capacité est pleine, augmenter la capacité (souvent par doublement), utiliser `realloc` via un pointeur temporaire, puis ajouter l'élément et mettre à jour la taille. Distinguer `size` (éléments utilisés) de `capacity` (espace réservé).
-
-## 19. Liste de vérification détaillée des exercices
-
-Cette liste regroupe les sujets visibles dans les six PDF d'exercices : affichage et calculs, conversion Celsius/Fahrenheit, maxima, pair/impair, racines, tables, factorielle, Fibonacci, somme de 1 à n, chiffres inversés/compte des chiffres, primalité, PGCD/PPCM, fonctions et récursivité, somme/moyenne/min/max, recherches séquentielle et dichotomique, tris sélection/insertion/bulles/fusion/rapide/comptage/radix/tas, quickselect, déduplication, two-sum, pointeurs et paramètres de sortie, chaînes (longueur/copie/voyelles/espaces/palindrome/inversion/tokenisation), matrices (trace/transposition/produit/indexation aplatie), callbacks et `qsort`, structures (point, rectangle, complexe, fraction, étudiant, temps, date, RGB, polynôme, cercle, matrice, livre, boîte, statistiques, personne, compte), listes (insertion tête/queue, suppression, longueur, inversion, fusion, cycle), fichiers (texte, append, copie binaire, compteurs, motifs, remplacement, fusion triée, CSV, données binaires, structures binaires, découpage, tri/dédoublonnage, comparaison, tail, CRLF/LF, checksum, histogramme octets, reverse et préfixe).
-
-[Pratiquer avec les exercices](../exercices/index.md)
-
-
----
+*[char]: Type entier d’au moins 8 bits, utilisé pour les caractères et les octets.
+*[tableau]: Suite contiguë d’éléments du même type, indicée de 0 à n-1.
+*[pointeur]: Variable contenant l’adresse mémoire d’une autre variable.
+*[malloc]: Alloue un bloc sur le tas ; retourne NULL en cas d’échec.
+*[realloc]: Redimensionne un bloc alloué avec un pointeur temporaire.
+*[NULL]: Pointeur nul, qui ne désigne aucun objet valide.
+*[sizeof]: Opérateur donnant une taille en octets.
+*[static]: Durée de vie statique ou portée limitée au fichier.
+*[struct]: Type composé regroupant plusieurs champs nommés.
 
 ## Crédit et provenance
 

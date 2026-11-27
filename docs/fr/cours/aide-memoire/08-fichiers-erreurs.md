@@ -1,0 +1,53 @@
+# Aide-mémoire — Fichiers et erreurs fréquentes
+
+Couvre les chapitre 14 + annexes du [cours détaillé](../index.md).
+
+## Syntaxes essentielles
+
+| Syntaxe | Rôle |
+|---|---|
+| `FILE *f = fopen("in.txt", "r");` | lecture texte |
+| `fopen("out.txt", "w")` | écrase ou crée |
+| `fopen("log.txt", "a")` | ajout |
+| `fgets(line, sizeof line, f)` | lecture d’une ligne |
+| `fprintf(f, "%d\n", x)` | écriture formatée |
+| `fread` / `fwrite` | binaire |
+| `fclose(f)` | fermeture obligatoire |
+
+## Règles à retenir
+
+- Toujours vérifier le résultat de `fopen`.
+- Fermer sur tous les chemins de sortie.
+- Utiliser `"rb"` / `"wb"` pour le binaire.
+- `feof` devient vrai seulement après une lecture échouée.
+
+## Exemple minimal
+
+```c
+FILE *f = fopen("in.txt", "r");
+if (f == NULL) return 1;
+char line[256];
+while (fgets(line, sizeof line, f) != NULL) {
+    fputs(line, stdout);
+}
+fclose(f);
+```
+
+## Erreurs fréquentes
+
+!!! warning "`while (!feof(f))`"
+    traite une lecture échouée.
+    Correction : `while (fgets(...) != NULL)`
+
+!!! warning "`fopen` sans test"
+    déréférencement de `NULL`.
+    Correction : tester avant usage
+
+!!! warning "texte lu en mode texte sur Windows"
+    conversion CRLF.
+    Correction : mode `"rb"`
+
+## Aller plus loin
+
+- [Fiche 5 — Fichiers](../../exercices/fiches/05_Fichiers.md)
+- [Annexe — checklists](../annexe/index.md)

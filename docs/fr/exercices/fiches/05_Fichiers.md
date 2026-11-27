@@ -1,5 +1,7 @@
 # Gestion de fichiers (Algo + C)
 
+> **Prérequis du cours** : [8. Chaînes de caractères](../../cours/index.md#8-chaines-de-caracteres) · [14. Fichiers](../../cours/index.md#14-fichiers) · [Aide-mémoire — Fichiers et erreurs](../../cours/aide-memoire/08-fichiers-erreurs.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Créer et écrire un fichier texte

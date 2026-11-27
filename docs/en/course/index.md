@@ -26,6 +26,8 @@ int main(void) {
 }
 ```
 
+> **See also**: [Cheat sheet — Basics and types](cheat-sheets/01-basics.md) · [Exercises — sheet 1](../exercises/sheets/01_Variables_IF_Loops.md).
+
 ## 1. Variables, types, and expressions
 
 A variable has a type, name, value, and lifetime. Common C types include `char`, `int`, `long`, `float`, `double`, and derived types. Use `sizeof(type)` to get its byte size (platform-dependent).
@@ -59,6 +61,12 @@ Common formats: `%d` int, `%u` unsigned, `%ld` long, `%f` float/double with `pri
 
 Integer division: `7 / 2` is `3`; `7.0 / 2` is `3.5`. Avoid integer overflow and division by zero. Use parentheses when precedence is unclear.
 
+!!! warning "Common mistake — `=` vs `==`"
+    `if (x = 3)` assigns 3 and then tests the value; use `if (x == 3)` to compare.
+    With `scanf`, omitting `&` writes to an invalid address: `scanf("%d", &x)`.
+
+> **See also**: [Cheat sheet — Basics and types](cheat-sheets/01-basics.md) · [Exercises — sheet 1](../exercises/sheets/01_Variables_IF_Loops.md).
+
 ## 2. Conditions and loops
 
 ```c
@@ -76,6 +84,8 @@ do { /* runs at least once */ } while (condition);
 `break` exits the current loop or switch; `continue` moves to the next iteration. Check termination conditions to avoid infinite loops.
 
 [Exercise sheet — Variables, conditions, and loops](../exercises/sheets/01_Variables_IF_Loops.md)
+
+> **See also**: [Cheat sheet — Conditions and loops](cheat-sheets/02-control-flow.md).
 
 ## 3. Elementary algorithms
 
@@ -100,6 +110,8 @@ void swap_int(int *a, int *b) {
 ### Integer digits
 The last digit of a positive integer is `n % 10`; remove it using `n /= 10`. Handle zero and negative numbers, especially `INT_MIN`, which cannot simply be negated in an `int`.
 
+> **See also**: [Cheat sheet — Conditions and loops](cheat-sheets/02-control-flow.md) · [Exercises — sheet 1](../exercises/sheets/01_Variables_IF_Loops.md).
+
 ## 4. Arrays
 
 A static array contains elements of the same type stored contiguously. Indices range from `0` to `n-1`.
@@ -117,6 +129,11 @@ void print_array(const int a[], size_t n);
 int matrix[2][3] = {{1,2,3},{4,5,6}};
 ```
 Loop over rows, then columns. C arrays are stored row-major. A square matrix flattened into a 1D array of dimension `N` stores element `(i,j)` at `a[i * N + j]`.
+
+!!! warning "Common mistake — out-of-bounds index"
+    An array of `n` items runs from `t[0]` to `t[n - 1]`. `t[n]` is out of bounds; the loop must use `i < n`.
+
+> **See also**: [Cheat sheet — Arrays and strings](cheat-sheets/03-arrays-strings.md) · [Exercises — sheet 1](../exercises/sheets/01_Variables_IF_Loops.md).
 
 ## 5. Functions and procedures
 
@@ -139,6 +156,8 @@ Check preconditions (for example, `n > 0` and valid pointers).
 
 [Exercise sheet — Functions](../exercises/sheets/02_Functions.md)
 
+> **See also**: [Cheat sheet — Functions and recursion](cheat-sheets/04-functions-recursion.md).
+
 ## 6. Recursion
 
 A recursive function calls itself. It needs a base case, a call on a smaller problem, and progress toward the base case.
@@ -149,6 +168,8 @@ unsigned long long factorial(unsigned n) {
 }
 ```
 With a 64-bit `unsigned long long`, only `0!` through `20!` fit; reject larger inputs or use a larger representation. Unsigned arithmetic wraps on overflow. Recursion consumes the call stack; excessive depth can overflow it. Naive recursive Fibonacci demonstrates recursion but is very expensive; iteration is usually better for efficient computation.
+
+> **See also**: [Cheat sheet — Functions and recursion](cheat-sheets/04-functions-recursion.md) · [Exercises — sheet 2](../exercises/sheets/02_Functions.md).
 
 ## 7. Pointers and addresses
 
@@ -174,6 +195,8 @@ for (size_t i = 0; i < n; ++i, ++p) { /* read *p */ }
 
 [Exercise sheet — Pointers](../exercises/sheets/03_Pointers.md)
 
+> **See also**: [Cheat sheet — Pointers and memory](cheat-sheets/05-pointers-memory.md).
+
 ## 8. Strings
 
 A C string is a `char` array terminated by `\0`. Capacity must include the terminator.
@@ -188,6 +211,8 @@ char line[128];
 if (fgets(line, sizeof line, stdin) != NULL) { /* process */ }
 ```
 `fgets` may keep `\n`; a line may be truncated if the buffer is too small. In-place string algorithms can use read/write pointers, with the write position never ahead of the read position.
+
+> **See also**: [Cheat sheet — Arrays and strings](cheat-sheets/03-arrays-strings.md) · [Exercises — sheet 2](../exercises/sheets/02_Functions.md).
 
 ## 9. Dynamic allocation
 
@@ -221,6 +246,11 @@ Include `<stdlib.h>` and `<stdint.h>`. Update logical size/capacity only after s
 
 A dynamic 2D array can use an array of pointers (separate allocations) or one contiguous block. A contiguous block simplifies cleanup and improves locality.
 
+!!! warning "Common mistake — `realloc`"
+    `p = realloc(p, n)` loses the old block if allocation fails. Use a temporary pointer, handle `n == 0`, and check overflow in `n * sizeof *p`.
+
+> **See also**: [Cheat sheet — Pointers and memory](cheat-sheets/05-pointers-memory.md) · [Exercises — sheet 3](../exercises/sheets/03_Pointers.md).
+
 ## 10. Structures and `typedef`
 
 A structure groups fields of different types.
@@ -235,6 +265,8 @@ Use `s.grade`; through a pointer, use `p->grade` (equivalent to `(*p).grade`). S
 Common exercise structures: point, rectangle, complex number, fraction, date, time, student, book, account, statistics. Check invariants (e.g. nonzero fraction denominator, valid balances and amounts).
 
 [Exercise sheet — Structures](../exercises/sheets/04_Functions-Structures.md)
+
+> **See also**: [Cheat sheet — Structures and callbacks](cheat-sheets/06-structs-callbacks.md).
 
 ## 11. Library functions, callbacks, and `qsort`
 
@@ -253,6 +285,11 @@ int compare_ints(const void *a, const void *b) {
 The comparator returns a negative value, zero, or positive. Do not return `x-y` for extreme values. Implement descending order without overflow.
 
 [Exercise sheet — Callbacks and qsort](../exercises/sheets/03_Pointers.md)
+
+!!! warning "Common mistake — `qsort` comparator"
+    Do not return `a - b`: the result can overflow. Use `(a > b) - (a < b)` and cast the `const void *` arguments.
+
+> **See also**: [Cheat sheet — Structures and callbacks](cheat-sheets/06-structs-callbacks.md).
 
 ## 12. Linked lists
 
@@ -274,6 +311,8 @@ typedef struct Node {
 Functions that change the head should receive `Node **head` or return the new head. Never use a node after `free`.
 
 [Exercise sheet — Linked lists](../exercises/sheets/06_Sort-Search-Lists.md)
+
+> **See also**: [Cheat sheet — Lists, searching and sorting](cheat-sheets/07-lists-sorting.md).
 
 ## 13. Searching and sorting
 
@@ -299,6 +338,8 @@ Functions that change the head should receive `Node **head` or return the new he
 
 [Exercise sheet — Sorting and searching](../exercises/sheets/06_Sort-Search-Lists.md)
 
+> **See also**: [Cheat sheet — Lists, searching and sorting](cheat-sheets/07-lists-sorting.md).
+
 ## 14. Files
 
 Standard streams: `stdin`, `stdout`, `stderr`. Files use `FILE *` and `fopen`.
@@ -318,67 +359,28 @@ Modes: `r` read, `w` write/truncate, `a` append; add `b` for binary (`rb`, `wb`,
 
 [Exercise sheet — Files](../exercises/sheets/05_Files.md)
 
-## 15. Coverage checklist
+!!! warning "Common mistake — `feof`"
+    `while (!feof(f))` processes a failed read. Use `while (fgets(line, sizeof line, f) != NULL)` and check the result of `fopen`.
 
-- [x] Variables, conversions, expressions, I/O, conditions, loops
-- [x] 1D/2D arrays, sums, averages, min/max, matrices, trace/transpose
-- [x] Functions, procedures, output parameters, recursion
-- [x] Pointers, double pointers, `const`, arithmetic, callbacks
-- [x] Strings, length, copy, search, tokenization, in-place editing
-- [x] Allocation, reallocation, freeing, dynamic arrays
-- [x] Structures, arrays of structures, structure pointers
-- [x] Linked lists: operations, merge, reverse, cycles
-- [x] Searching, sorting, selection, deduplication
-- [x] Text and binary files, simple CSV, copy, transform, statistics
+> **See also**: [Cheat sheet — Files and common errors](cheat-sheets/08-files-errors.md).
 
-## 16. Additional calculation and string exercises
+## Appendices
 
-### GCD, LCM, and primes
+The detailed checklists and exercise catalogues are collected in the [appendix](appendix/index.md).
 
-Euclid's algorithm computes GCD: while `b != 0`, replace `(a,b)` with `(b,a%b)`. The final nonzero `a` is the GCD. LCM (when handled without overflow) is `a / gcd(a,b) * b`; dividing before multiplying reduces overflow risk.
+## Quick glossary
 
-To test whether `n` is prime, handle `n < 2`, then try divisors while `d <= n / d`, starting at 2 (avoids multiplication overflow). The next-prime problem increments candidates and tests them.
+Underlined terms in this page have a tooltip. The [full glossary](../glossary/index.md) gives an example and the related chapter.
 
-### Quadratic roots
-
-For `ax² + bx + c = 0`, if `a == 0`, handle the linear equation. Otherwise compute `Δ = b² - 4ac`. `Δ > 0` gives two real roots, `Δ == 0` one repeated root, and `Δ < 0` no real roots. Check division and numeric limits.
-
-### Variance and standard deviation
-
-For `n` population values, mean `μ = Σxᵢ/n`; population variance is `Σ(xᵢ-μ)²/n`, and standard deviation is the square root of variance. A two-pass formula is easy to understand. For large data or values close together, a more numerically stable method may be preferable.
-
-### Palindrome and string reversal
-
-Compare characters from both ends, moving toward the center. If spaces and case are ignored, normalize each character before comparing. To reverse in place, swap endpoint characters until the cursors cross; the string must be mutable.
-
-[Exercise sheet — Calculations and strings](../exercises/sheets/01_Variables_IF_Loops.md)
-
-## 17. Common structures: rules and validation
-
-- **Point / rectangle / circle / box**: geometry; validate nonnegative dimensions and radii.
-- **Complex number**: add fields; modulus `sqrt(re*re + im*im)`.
-- **Fraction**: denominator must not be zero; normalize using GCD; use a consistent sign convention (e.g. positive denominator).
-- **Date**: check leap year; validate month days; calculate day of year by summing preceding months.
-- **Time**: normalize seconds/minutes by carrying overflow; define whether hours wrap modulo 24.
-- **RGB**: each 8-bit channel is in 0–255 (`unsigned char` is not necessarily 8 bits; use `uint8_t` where available or validate the range); grayscale conversion should specify its formula/approximation.
-- **Polynomial**: evaluate `a*x*x + b*x + c`.
-- **Statistics**: compute min/max/mean/variance while scanning; handle `n == 0`.
-- **Bank account**: validate positive amounts, sufficient funds for withdrawals, and report success/failure. For real currency, avoid naive `double` calculations.
-
-## 18. Matrices and dynamic arrays: additional operations
-
-The trace of a square matrix is the sum of its diagonal `A[i][i]`. Transposition swaps `A[i][j]` and `A[j][i]` for `j > i` in-place for a square matrix. Matrix-vector multiplication computes a sum of products for each row. For flattened matrices, use one consistent index formula and document the dimension.
-
-For dynamic-array `push_back`, when capacity is full, increase capacity (often doubling), call `realloc` through a temporary pointer, then append and update the size. Distinguish `size` (used elements) from `capacity` (reserved storage).
-
-## 19. Detailed exercise coverage
-
-This checklist gathers the topics visible in the six exercise PDFs: output and arithmetic, Celsius/Fahrenheit conversion, maxima, even/odd, quadratic roots, multiplication tables, factorial, Fibonacci, sum to n, digit reversal/count, primality, GCD/LCM, functions and recursion, sum/average/min/max, linear and binary search, selection/insertion/bubble/merge/quick/counting/radix/heap sorts, quickselect, deduplication, two-sum, pointers and output parameters, strings (length/copy/vowels/whitespace/palindrome/reverse/tokenization), matrices (trace/transpose/multiplication/flattened indexing), callbacks and `qsort`, structures (point, rectangle, complex, fraction, student, time, date, RGB, polynomial, circle, matrix, book, box, statistics, person, account), linked lists (push-front/back, deletion, length, reversal, merge, cycle), and files (text, append, binary copy, counters, patterns, replacement, sorted merge, CSV, binary arrays, binary structures, splitting, sorting/deduplication, comparison, tail, CRLF/LF, checksum, byte histogram, reverse, and prefix/header).
-
-[Practice with the exercises](../exercises/index.md)
-
-
----
+*[char]: Integer type of at least 8 bits, used for characters and bytes.
+*[array]: Contiguous sequence of same-type elements, indexed from 0 to n-1.
+*[pointer]: Variable holding the memory address of another variable.
+*[malloc]: Allocates a heap block; returns NULL on failure.
+*[realloc]: Resizes an allocated block using a temporary pointer.
+*[NULL]: Null pointer, which does not point to a valid object.
+*[sizeof]: Operator giving a size in bytes.
+*[static]: Static lifetime or file-scope visibility.
+*[struct]: Composite type grouping named fields.
 
 ## Credits and Sources
 

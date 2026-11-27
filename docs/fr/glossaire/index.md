@@ -1,0 +1,99 @@
+# Glossaire C
+
+Définitions courtes, exemples et liens vers le cours détaillé. Les termes définis apparaissent aussi en survol dans les pages du cours.
+
+??? note "char"
+    **Définition.** Type entier d’au moins 8 bits, utilisé pour les caractères et les octets.
+
+    ```c
+    char c = 'A';
+    ```
+
+    Voir : [1. Variables, types et expressions](../cours/index.md#1-variables-types-et-expressions).
+
+
+??? note "tableau"
+    **Définition.** Suite contiguë d’éléments du même type ; les indices vont de 0 à n-1.
+
+    ```c
+    int t[3] = {10, 20, 30};
+    int x = t[1];
+    ```
+
+    Voir : [4. Tableaux](../cours/index.md#4-tableaux).
+
+
+??? note "pointeur"
+    **Définition.** Variable qui contient l’adresse mémoire d’une autre variable.
+
+    ```c
+    int x = 5;
+    int *p = &x;
+    ```
+
+    Voir : [7. Pointeurs et adresses](../cours/index.md#7-pointeurs-et-adresses).
+
+
+??? note "malloc"
+    **Définition.** Alloue un bloc sur le tas et retourne son adresse, ou NULL en cas d’échec.
+
+    ```c
+    int *t = malloc(3 * sizeof *t);
+    if (t != NULL) { /* utiliser */ }
+    free(t);
+    ```
+
+    Voir : [9. Allocation dynamique](../cours/index.md#9-allocation-dynamique).
+
+
+??? note "realloc"
+    **Définition.** Redimensionne un bloc alloué ; utilisez un pointeur temporaire et traitez la taille nulle.
+
+    ```c
+    int *tmp = realloc(t, n * sizeof *t);
+    if (tmp != NULL) t = tmp;
+    ```
+
+    Voir : [9. Allocation dynamique](../cours/index.md#9-allocation-dynamique).
+
+
+??? note "NULL"
+    **Définition.** Pointeur nul : valeur sentinel qui ne désigne aucun objet valide.
+
+    ```c
+    int *p = NULL;
+    if (p != NULL) { /* ... */ }
+    ```
+
+    Voir : [7. Pointeurs et adresses](../cours/index.md#7-pointeurs-et-adresses).
+
+
+??? note "sizeof"
+    **Définition.** Opérateur qui donne la taille en octets d’un type ou d’une expression.
+
+    ```c
+    size_t n = sizeof *t;
+    ```
+
+    Voir : [9. Allocation dynamique](../cours/index.md#9-allocation-dynamique).
+
+
+??? note "static"
+    **Définition.** Donne une durée de vie statique à une variable locale ou une portée limitée au fichier.
+
+    ```c
+    static int counter = 0;
+    ```
+
+    Voir : [5. Fonctions et procédures](../cours/index.md#5-fonctions-et-procedures).
+
+
+??? note "struct"
+    **Définition.** Type composé qui regroupe plusieurs champs sous un même nom.
+
+    ```c
+    typedef struct { int x; int y; } Point;
+    Point p = {1, 2};
+    ```
+
+    Voir : [10. Structures et typedef](../cours/index.md#10-structures-et-typedef).

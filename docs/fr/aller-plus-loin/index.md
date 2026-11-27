@@ -3,6 +3,8 @@
 > Extensions au cours de base. Ces sujets servent à renforcer la qualité, la performance, la conception et l'autonomie. Ils sont complémentaires, pas nécessaires à chaque exercice de base.
 
 
+> [Glossaire C](../glossaire/index.md) : définitions courtes et exemples des termes du C.
+
 ## 1. Complexité : raisonner sur le coût
 
 La complexité décrit l'évolution du travail ou de la mémoire avec la taille `n` des données. On se concentre souvent sur le terme dominant :

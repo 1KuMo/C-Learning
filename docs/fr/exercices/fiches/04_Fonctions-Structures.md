@@ -1,5 +1,7 @@
 # Structures, fonctions & procédures (Algo + C)
 
+> **Prérequis du cours** : [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [10. Structures et `typedef`](../../cours/index.md#10-structures-et-typedef) · [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [Aide-mémoire — Structures et callbacks](../../cours/aide-memoire/06-structures-callbacks.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Point 2D et distance à l’origine

@@ -1,5 +1,7 @@
 # Affectation, Algorithmes de base et C
 
+> **Prérequis du cours** : [0. Programmer et compiler](../../cours/index.md#0-programmer-et-compiler) · [1. Variables, types et expressions](../../cours/index.md#1-variables-types-et-expressions) · [2. Conditions et boucles](../../cours/index.md#2-conditions-et-boucles) · [3. Algorithmes élémentaires](../../cours/index.md#3-algorithmes-elementaires) · [Aide-mémoire — Bases et types](../../cours/aide-memoire/01-bases.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Affichage simple

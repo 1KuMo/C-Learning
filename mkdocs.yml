@@ -40,6 +40,7 @@ plugins:
 markdown_extensions:
   - admonition
   - attr_list
+  - abbr
   - pymdownx.details
 
   - pymdownx.highlight:
@@ -65,7 +66,19 @@ nav:
 
   - Français:
       - Présentation: fr/index.md
+      - Glossaire: fr/glossaire/index.md
       - C - Cours principal: fr/cours/index.md
+      - Aide-mémoire:
+          - fr/cours/aide-memoire/index.md
+          - fr/cours/aide-memoire/01-bases.md
+          - fr/cours/aide-memoire/02-controle.md
+          - fr/cours/aide-memoire/03-tableaux-chaines.md
+          - fr/cours/aide-memoire/04-fonctions-recursivite.md
+          - fr/cours/aide-memoire/05-pointeurs-memoire.md
+          - fr/cours/aide-memoire/06-structures-callbacks.md
+          - fr/cours/aide-memoire/07-listes-tri-recherche.md
+          - fr/cours/aide-memoire/08-fichiers-erreurs.md
+      - Annexes: fr/cours/annexe/index.md
       - Exercices:
           - fr/exercices/index.md
           - fr/exercices/fiches/01_Variables_Si_Boucles.md
@@ -78,7 +91,19 @@ nav:
 
   - English:
       - Overview: en/index.md
+      - Glossary: en/glossary/index.md
       - C - Core course: en/course/index.md
+      - Cheat sheets:
+          - en/course/cheat-sheets/index.md
+          - en/course/cheat-sheets/01-basics.md
+          - en/course/cheat-sheets/02-control-flow.md
+          - en/course/cheat-sheets/03-arrays-strings.md
+          - en/course/cheat-sheets/04-functions-recursion.md
+          - en/course/cheat-sheets/05-pointers-memory.md
+          - en/course/cheat-sheets/06-structs-callbacks.md
+          - en/course/cheat-sheets/07-lists-sorting.md
+          - en/course/cheat-sheets/08-files-errors.md
+      - Appendices: en/course/appendix/index.md
       - Exercises:
           - en/exercises/index.md
           - en/exercises/sheets/01_Variables_IF_Loops.md

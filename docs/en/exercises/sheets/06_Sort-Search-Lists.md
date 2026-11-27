@@ -1,5 +1,7 @@
 # Sorting, Searching & Lists (Algo + C)
 
+> **Course prerequisites**: [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting) · [Cheat sheet — Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — Sequential search (index or -1)

@@ -1,5 +1,7 @@
 # File Handling (Algo + C)
 
+> **Course prerequisites**: [8. Strings](../../course/index.md#8-strings) · [14. Files](../../course/index.md#14-files) · [Cheat sheet — Files and common errors](../../course/cheat-sheets/08-files-errors.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — Create and write to a text file

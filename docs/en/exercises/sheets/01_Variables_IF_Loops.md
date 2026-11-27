@@ -1,5 +1,7 @@
 # Assignment, Basic Algorithms and C
 
+> **Course prerequisites**: [0. Programming and compiling](../../course/index.md#0-programming-and-compiling) · [1. Variables, types, and expressions](../../course/index.md#1-variables-types-and-expressions) · [2. Conditions and loops](../../course/index.md#2-conditions-and-loops) · [3. Elementary algorithms](../../course/index.md#3-elementary-algorithms) · [Cheat sheet — Basics and types](../../course/cheat-sheets/01-basics.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — Simple display

@@ -1,5 +1,7 @@
 # Structures, Functions & Procedures (Algo + C)
 
+> **Course prerequisites**: [5. Functions and procedures](../../course/index.md#5-functions-and-procedures) · [10. Structures and `typedef`](../../course/index.md#10-structures-and-typedef) · [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [Cheat sheet — Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — 2D Point and Distance to the Origin

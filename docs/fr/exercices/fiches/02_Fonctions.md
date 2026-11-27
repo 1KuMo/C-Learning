@@ -1,5 +1,7 @@
 # Fonctions & Procédures (Algo + C)
 
+> **Prérequis du cours** : [1. Variables, types et expressions](../../cours/index.md#1-variables-types-et-expressions) · [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [6. Récursivité](../../cours/index.md#6-recursivite) · [8. Chaînes de caractères](../../cours/index.md#8-chaines-de-caracteres) · [Aide-mémoire — Fonctions et récursivité](../../cours/aide-memoire/04-fonctions-recursivite.md).
+
 > Énoncés uniquement. Consulter le PDF original pour les compléments.
 
 ## Exercice 1 — Fonction linéaire

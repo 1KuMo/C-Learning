@@ -1,0 +1,56 @@
+# Cheat sheet — Pointers and memory
+
+Covers chapters 7 and 9 of the [detailed course](../index.md).
+
+## Essential syntax
+
+| Syntax | Purpose |
+|---|---|
+| `int *p = &x;` | address of `x` |
+| `*p = 3;` | dereference |
+| `p + i` | pointer arithmetic |
+| `void *p = malloc(n * sizeof *p);` | allocation |
+| `free(p);` | release |
+| `realloc(p, new_size)` | resize |
+
+## Rules to remember
+
+- Never dereference an uninitialised pointer.
+- Check `malloc` against `NULL`.
+- Free each allocation exactly once.
+- For `realloc`: temporary pointer, zero size and overflow handled separately.
+
+## Minimal example
+
+```c
+/* a is NULL or owns a block; new_n is size_t. */
+if (new_n == 0) {
+    free(a);
+    a = NULL;
+} else if (new_n > SIZE_MAX / sizeof *a) {
+    /* overflow: a unchanged */
+} else {
+    int *tmp = realloc(a, new_n * sizeof *a);
+    if (tmp != NULL) a = tmp;
+}
+/* update sizes only after success */
+```
+
+## Common mistakes
+
+!!! warning "`p = realloc(p, n);`"
+    old block lost on failure.
+    Fix: use `tmp`
+
+!!! warning "`free(p); free(p);`"
+    double free.
+    Fix: set `p = NULL` after `free`
+
+!!! warning "`*p` when `p == NULL`"
+    undefined behaviour.
+    Fix: test `p != NULL`
+
+## See also
+
+- [Sheet 3 — Pointers](../../exercises/sheets/03_Pointers.md)
+- [Glossary — malloc / realloc / NULL](../../glossary/index.md)

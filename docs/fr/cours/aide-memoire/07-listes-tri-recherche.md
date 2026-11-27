@@ -1,0 +1,49 @@
+# Aide-mémoire — Listes, recherche et tri
+
+Couvre les chapitres 12-13 du [cours détaillé](../index.md).
+
+## Syntaxes essentielles
+
+| Syntaxe | Rôle |
+|---|---|
+| `struct Node { int v; struct Node *next; };` | maillon |
+| `head = new_node;` | insertion en tête |
+| `while (p != NULL) { p = p->next; }` | parcours |
+| `bsearch(&x, t, n, sizeof *t, cmp)` | recherche dichotomique |
+| `qsort` | tri générique |
+
+## Règles à retenir
+
+- La recherche dichotomique exige un tableau trié.
+- Une insertion en tête modifie `head` : passer un double pointeur.
+- Libérer chaque maillon.
+- `O(n log n)` pour tri fusion / tas ; `O(n²)` pour les tris simples.
+
+## Exemple minimal
+
+```c
+void push_front(Node **head, int v) {
+    Node *n = malloc(sizeof *n);
+    if (n != NULL) { n->v = v; n->next = *head; *head = n; }
+}
+```
+
+## Erreurs fréquentes
+
+!!! warning "`push_front(head, v)` avec `head` par valeur"
+    tête jamais mise à jour.
+    Correction : `push_front(&head, v)`
+
+!!! warning "recherche dichotomique sur tableau non trié"
+    résultat faux.
+    Correction : trier d’abord
+
+!!! warning "`while (p != NULL) { p = p->next; }` sans free"
+    fuite mémoire.
+    Correction : libérer chaque maillon
+
+## Aller plus loin
+
+- [Fiche 6 — Tri, recherche, listes](../../exercices/fiches/06_Tri-Recherche-Listes.md)
+- [Fiche 3 — ex. 17](../../exercices/fiches/03_Pointeurs.md)
+- [Aller plus loin](../../aller-plus-loin/index.md)

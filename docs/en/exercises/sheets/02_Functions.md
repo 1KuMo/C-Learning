@@ -1,5 +1,7 @@
 # Functions & Procedures (Algo + C)
 
+> **Course prerequisites**: [1. Variables, types, and expressions](../../course/index.md#1-variables-types-and-expressions) · [5. Functions and procedures](../../course/index.md#5-functions-and-procedures) · [6. Recursion](../../course/index.md#6-recursion) · [8. Strings](../../course/index.md#8-strings) · [Cheat sheet — Functions and recursion](../../course/cheat-sheets/04-functions-recursion.md).
+
 > Exercise statements only. Refer to the original PDF for the accompanying material.
 
 ## Exercise 1 — Linear function

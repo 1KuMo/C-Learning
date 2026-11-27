@@ -3,6 +3,8 @@
 > Extensions to the core course. These topics strengthen quality, performance, design, and independence. They are supplementary, not required for every core exercise.
 
 
+> [C glossary](../glossary/index.md): short definitions and examples of C terms.
+
 ## 1. Complexity: reason about cost
 
 Complexity describes how work or memory grows with input size `n`. Focus on the dominant term:

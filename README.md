@@ -55,7 +55,7 @@ The two language trees are independent: French pages link only to French sheets,
         └── beyond-core/
 ```
 
-Each course section has a single `index.md` page used by the navigation. The exercise folders contain one Markdown page and one PDF per sheet; the original PDFs are kept as source references.
+Each course section has a single `index.md` page used by the navigation. Short cheat sheets and a native glossary (`abbr` tooltips plus collapsible definitions) link back to the detailed course and to the exercise sheets. The exercise folders contain one Markdown page and one PDF per sheet; the original PDFs are kept as source references.
 
 ## Installation and local development
 
