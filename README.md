@@ -2,6 +2,8 @@
 
 A structured, bilingual study guide for learning the C programming language. The site brings together a core course, a set of advanced topics, and exercise sheets in both French and English.
 
+Published site: <https://1kumo.github.io/C-Learning/>.
+
 ## About
 
 This repository contains the source of a MkDocs Material website. The student-contributed revision guide uses **Tatiana Aubonnet's** C course (2008) as a topic reference and draws primarily on exercises shared by **[S-L-A-K-E-R](https://github.com/S-L-A-K-E-R)**.
@@ -41,21 +43,24 @@ The two language trees are independent: French pages link only to French sheets,
 .
 ├── mkdocs.yml                  # site configuration and navigation
 ├── README.md
+├── includes/
+│   ├── fr/cours/               # chapter sources assembled into the FR course page
+│   └── en/course/              # chapter sources assembled into the EN course page
 └── docs/
     ├── index.md                # language selector
     ├── fr/
     │   ├── index.md
-    │   ├── cours/              # core course and exercise links
+    │   ├── cours/              # single course page + cheat sheets
     │   ├── exercices/          # 6 Markdown sheets + original PDFs
     │   └── aller-plus-loin/
     └── en/
         ├── index.md
-        ├── course/
+        ├── course/             # single course page + cheat sheets
         ├── exercises/          # 6 Markdown sheets + original PDFs
         └── beyond-core/
 ```
 
-Each course section has a single `index.md` page used by the navigation. Short cheat sheets and a native glossary (`abbr` tooltips plus collapsible definitions) link back to the detailed course and to the exercise sheets. The exercise folders contain one Markdown page and one PDF per sheet; the original PDFs are kept as source references.
+The core course is published as one page per language, but its Markdown source is split into chapter files under `includes/`. The two course `index.md` pages assemble those chapters with `pymdownx.snippets`, so each chapter can be edited independently while the reader still gets one continuous page with anchors. Short cheat sheets and a native glossary (`abbr` tooltips plus collapsible definitions) link back to the detailed course and to the exercise sheets. The exercise folders contain one Markdown page and one PDF per sheet; the original PDFs are kept as source references.
 
 ## Installation and local development
 
@@ -97,7 +102,7 @@ You can also read the Markdown files directly on GitHub without building the sit
 
 - [MkDocs](https://www.mkdocs.org/) — static site generator.
 - [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) — theme and navigation features.
-- Markdown extensions including PyMdown highlighting, tabbed blocks, task lists, and emoji, plus admonitions and fenced code blocks.
+- Markdown extensions including PyMdown snippets, highlighting, tabbed blocks, task lists, and emoji, plus admonitions and fenced code blocks.
 - Python for the toolchain; Git and GitHub for hosting and collaboration.
 
 The appearance is driven entirely by `mkdocs.yml`; no custom CSS or JavaScript is used, and the only configured plugin is MkDocs' built-in `search`.
