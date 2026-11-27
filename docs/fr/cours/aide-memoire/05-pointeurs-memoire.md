@@ -1,6 +1,6 @@
 # Aide-mémoire — Pointeurs et mémoire
 
-Couvre les chapitres 7 et 9 du [cours détaillé](../index.md).  
+Couvre les chapitres 7 et 9 du [cours détaillé](../index.md).<br>
 En-têtes : `<stdlib.h>`, `<stddef.h>`, `<stdint.h>` pour `SIZE_MAX`.
 
 ## Syntaxes essentielles

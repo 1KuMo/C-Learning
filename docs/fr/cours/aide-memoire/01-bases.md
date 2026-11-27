@@ -1,6 +1,6 @@
 # Aide-mémoire — Bases et types
 
-Couvre les chapitres 0-1 du [cours détaillé](../index.md).  
+Couvre les chapitres 0-1 du [cours détaillé](../index.md).<br>
 En-têtes : `<stdio.h>` pour `printf` et `scanf`.
 
 ## Syntaxes essentielles

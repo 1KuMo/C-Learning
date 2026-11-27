@@ -1,6 +1,6 @@
 # Aide-mémoire — Listes, recherche et tri
 
-Couvre les chapitres 12-13 du [cours détaillé](../index.md).  
+Couvre les chapitres 12-13 du [cours détaillé](../index.md).<br>
 En-têtes : `<stdlib.h>` pour `malloc` et `free`.
 
 ## Syntaxes essentielles

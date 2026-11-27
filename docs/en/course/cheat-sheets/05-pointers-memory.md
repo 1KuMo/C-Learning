@@ -1,6 +1,6 @@
 # Cheat sheet — Pointers and memory
 
-Covers chapters 7 and 9 of the [detailed course](../index.md).  
+Covers chapters 7 and 9 of the [detailed course](../index.md).<br>
 Headers: `<stdlib.h>`, `<stddef.h>`, `<stdint.h>` for `SIZE_MAX`.
 
 ## Essential syntax

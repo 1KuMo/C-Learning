@@ -1,6 +1,6 @@
 # Aide-mémoire — Structures et callbacks
 
-Couvre les chapitres 10-11 du [cours détaillé](../index.md).  
+Couvre les chapitres 10-11 du [cours détaillé](../index.md).<br>
 En-têtes : `<stdlib.h>` pour `qsort`.
 
 ## Syntaxes essentielles

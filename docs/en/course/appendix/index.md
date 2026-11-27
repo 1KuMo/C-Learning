@@ -63,4 +63,3 @@ This checklist gathers the topics visible in the six exercise PDFs: output and a
 
 
 ---
-

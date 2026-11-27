@@ -1,6 +1,6 @@
 # Cheat sheet — Arrays and strings
 
-Covers chapters 4 and 8 of the [detailed course](../index.md).  
+Covers chapters 4 and 8 of the [detailed course](../index.md).<br>
 Headers: `<string.h>` for string functions.
 
 ## Essential syntax

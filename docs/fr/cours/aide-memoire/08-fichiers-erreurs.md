@@ -1,6 +1,6 @@
 # Aide-mémoire — Fichiers et erreurs fréquentes
 
-Couvre le chapitre 14 et les annexes du [cours détaillé](../index.md).  
+Couvre le chapitre 14 et les annexes du [cours détaillé](../index.md).<br>
 En-têtes : `<stdio.h>` pour les flux et `FILE`.
 
 ## Syntaxes essentielles

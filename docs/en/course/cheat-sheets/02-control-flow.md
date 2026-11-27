@@ -1,6 +1,6 @@
 # Cheat sheet — Conditions and loops
 
-Covers chapters 2-3 of the [detailed course](../index.md).  
+Covers chapters 2-3 of the [detailed course](../index.md).<br>
 Headers: `<stddef.h>` for `size_t`.
 
 ## Essential syntax

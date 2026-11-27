@@ -1,6 +1,6 @@
 # Cheat sheet — Structures and callbacks
 
-Covers chapters 10-11 of the [detailed course](../index.md).  
+Covers chapters 10-11 of the [detailed course](../index.md).<br>
 Headers: `<stdlib.h>` for `qsort`.
 
 ## Essential syntax

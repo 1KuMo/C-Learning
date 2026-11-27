@@ -1,6 +1,6 @@
 # Cheat sheet — Lists, searching and sorting
 
-Covers chapters 12-13 of the [detailed course](../index.md).  
+Covers chapters 12-13 of the [detailed course](../index.md).<br>
 Headers: `<stdlib.h>` for `malloc` and `free`.
 
 ## Essential syntax

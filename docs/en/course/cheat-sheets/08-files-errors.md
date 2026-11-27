@@ -1,6 +1,6 @@
 # Cheat sheet — Files and common errors
 
-Covers chapter 14 and the appendices of the [detailed course](../index.md).  
+Covers chapter 14 and the appendices of the [detailed course](../index.md).<br>
 Headers: `<stdio.h>` for streams and `FILE`.
 
 ## Essential syntax

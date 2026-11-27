@@ -1,6 +1,6 @@
 # Aide-mémoire — Tableaux et chaînes
 
-Couvre les chapitres 4 et 8 du [cours détaillé](../index.md).  
+Couvre les chapitres 4 et 8 du [cours détaillé](../index.md).<br>
 En-têtes : `<string.h>` pour les fonctions de chaîne.
 
 ## Syntaxes essentielles
