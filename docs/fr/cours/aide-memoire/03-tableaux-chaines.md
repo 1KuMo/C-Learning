@@ -31,6 +31,17 @@ if (strlen(src) < sizeof dst) {
 }
 ```
 
+## Diagnostic rapide
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| Crash sur `t[n]` | le dernier indice vaut `n - 1` | vérifier la borne avant l’accès |
+| `strcmp` toujours faux | `==` compare des adresses | utiliser `strcmp(a, b) == 0` |
+| Chaîne tronquée ou `
+` visible | `fgets` garde le retour ligne | vérifier `strlen` et retirer `
+` |
+| `sizeof t` surprenant dans une fonction | le tableau est devenu un pointeur | transmettre `n` séparément |
+
 ## Erreurs fréquentes
 
 !!! warning "`t[n]` sur un tableau de `n`"

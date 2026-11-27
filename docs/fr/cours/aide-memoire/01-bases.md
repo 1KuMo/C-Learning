@@ -34,6 +34,15 @@ int main(void) {
 }
 ```
 
+## Diagnostic rapide
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| Résultat qui change à chaque exécution | variable lue avant initialisation | initialiser ou affecter avant lecture |
+| `scanf` échoue ou corrompt la mémoire | `&` oublié | tester le retour et passer `&x` |
+| Moyenne affichée en entier | division entière avant conversion | `5.0 / 2` ou cast explicite |
+| Avertissement du compilateur | format ou chemin d’exécution incohérent | corriger avant de lancer le programme |
+
 ## Erreurs fréquentes
 
 !!! warning "`if (x = 3)`"

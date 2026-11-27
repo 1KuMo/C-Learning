@@ -29,6 +29,15 @@ void push_front(Node **head, int v) {
 }
 ```
 
+## Diagnostic rapide
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| La liste reste vide après `push_front(head, v)` | `head` transmis par valeur | `push_front(&head, v)` avec `Node **head` |
+| Nœud perdu après suppression | maillon suivant non sauvegardé | garder `next` avant `free` |
+| Recherche dichotomique fausse | tableau non trié ou borne mal calculée | trier puis `lo + (hi - lo) / 2` |
+| Fuite mémoire | maillons jamais libérés | parcourir et `free` chaque nœud |
+
 ## Erreurs fréquentes
 
 !!! warning "`push_front(head, v)` avec `head` par valeur"

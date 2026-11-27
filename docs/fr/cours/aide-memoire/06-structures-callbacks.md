@@ -31,6 +31,15 @@ int cmp_x(const void *a, const void *b) {
 }
 ```
 
+## Diagnostic rapide
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| `qsort` ne trie pas ou plante | comparateur sans cast de `void *` | caster vers `const Point *` |
+| Résultat dépendant des données | comparateur incohérent | vérifier `cmp(a,b) = -cmp(b,a)` et `-1/0/1` |
+| `pp.x` refusé par le compilateur | `pp` est un pointeur | écrire `pp->x` |
+| Comparaison fausse pour des valeurs extrêmes | `a - b` déborde | `(xa > xb) - (xa < xb)` après cast |
+
 ## Erreurs fréquentes
 
 !!! warning "`return a - b;`"

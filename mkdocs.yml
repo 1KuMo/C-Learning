@@ -11,9 +11,13 @@ theme:
   features:
     - navigation.sections
     - navigation.indexes
+    - navigation.path
+    - navigation.footer
     - navigation.top
     - content.code.copy
+    - content.tooltips
     - search.highlight
+    - search.suggest
     - toc.follow
 
   palette:
@@ -43,7 +47,10 @@ markdown_extensions:
   - admonition
   - attr_list
   - abbr
+  - toc:
+      toc_depth: 2-3
   - pymdownx.details
+  - pymdownx.snippets
 
   - pymdownx.highlight:
       anchor_linenums: true

@@ -1,6 +1,6 @@
 # Sorting, Searching & Lists (Algo + C)
 
-> **Course prerequisites**: [11. Callbacks and qsort](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting).
+> **Course prerequisites**: [6. Recursion, §6.7 Arrays and intervals](../../course/index.md#67-recursion-on-arrays-and-intervals) · [11. Callbacks and qsort](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting).
 > Exercises 8-20: read [Beyond the core §§3-7](../../beyond-core/index.md#3-choosing-a-sort) first (sorts, partition, heaps, selection, lists).
 > **Cheat sheets**: [Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md) · [Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md).
 
@@ -34,9 +34,13 @@ Task. Bubble sort with early stopping if no swap occurs during a pass.
 
 Task. Merge sorted arrays A and B into a sorted array C.
 
+Hint: merging is the "combine" step of merge sort, traced in [§13 Searching and sorting](../../course/index.md#13-searching-and-sorting).
+
 ## Exercise 8 — Merge sort
 
 Task. Implement recursive merge sort (stable).
+
+Hint: before writing the recursive split, reread [§6.7 Recursion on arrays and intervals](../../course/index.md#67-recursion-on-arrays-and-intervals); the decreasing measure is the interval length.
 
 ## Exercise 9 — Quicksort (Lomuto partition)
 

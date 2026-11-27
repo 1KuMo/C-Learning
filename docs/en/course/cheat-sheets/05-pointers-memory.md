@@ -37,6 +37,15 @@ if (new_n == 0) {
 /* update sizes only after success */
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| Crash on `*p` | `p` is uninitialised or `NULL` | initialise with `&x` or `malloc`, then test |
+| Double free | pointer left dangling after `free` | `free(p); p = NULL;` |
+| Old block lost after `realloc` | direct assignment to `p` | use `tmp`, then check before replacing |
+| Write corrupts random memory | unchecked `malloc` | test `p != NULL` before writing |
+
 ## Common mistakes
 
 !!! warning "`p = realloc(p, n);`"

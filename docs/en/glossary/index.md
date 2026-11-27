@@ -91,6 +91,26 @@ Short definitions, examples and links to the detailed course. Some terms in runn
     See: [5. Functions and procedures](../course/index.md#5-functions-and-procedures).
 
 
+??? note "base case"
+    **Definition.** The smallest instance of a recursive problem, solved directly without another call; it makes termination possible.
+
+    ```c
+    if (n <= 1) return 1;  /* base case of factorial */
+    ```
+
+    See: [6. Recursion, §6.2](../course/index.md#62-base-cases-and-boundary-values).
+
+
+??? note "call stack"
+    **Definition.** Memory area that reserves, for each function call, its parameters, local variables and return address.
+
+    ```text
+    factorial(4) waits for factorial(3), which waits for factorial(2)...
+    ```
+
+    See: [6. Recursion, §6.4](../course/index.md#64-call-stack-descent-and-return).
+
+
 ??? note "struct"
     **Definition.** A composite type grouping several named fields.
 

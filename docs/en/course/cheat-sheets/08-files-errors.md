@@ -34,6 +34,15 @@ while (fgets(line, sizeof line, f) != NULL) {
 fclose(f);
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| Last line processed twice or empty line | `while (!feof(f))` | test the return value of `fgets` |
+| Crash right after `fopen` | unchecked `NULL` | test `f != NULL` before use |
+| Bytes changed on Windows | text mode converts CRLF | use `"rb"` / `"wb"` |
+| Partial write ignored | unchecked `fprintf` / `fwrite` return value | check the return value and `ferror` |
+
 ## Common mistakes
 
 !!! warning "`while (!feof(f))`"

@@ -31,6 +31,17 @@ if (strlen(src) < sizeof dst) {
 }
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| Crash on `t[n]` | the last index is `n - 1` | check the bound before accessing |
+| `strcmp` is always false | `==` compares addresses | use `strcmp(a, b) == 0` |
+| Truncated string or visible `
+` | `fgets` keeps the newline | check `strlen` and remove `
+` |
+| Surprising `sizeof t` inside a function | the array decayed to a pointer | pass `n` separately |
+
 ## Common mistakes
 
 !!! warning "`t[n]` on an array of `n`"

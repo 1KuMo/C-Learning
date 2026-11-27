@@ -91,6 +91,26 @@ Définitions courtes, exemples et liens vers le cours détaillé. Quelques terme
     Voir : [5. Fonctions et procédures](../cours/index.md#5-fonctions-et-procedures).
 
 
+??? note "cas de base"
+    **Définition.** Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel ; il rend la récursion terminable.
+
+    ```c
+    if (n <= 1) return 1;  /* cas de base de la factorielle */
+    ```
+
+    Voir : [6. Récursivité, §6.2](../cours/index.md#62-cas-de-base-et-cas-limites).
+
+
+??? note "pile d'appels"
+    **Définition.** Zone de mémoire qui réserve, pour chaque appel de fonction, ses paramètres, ses variables locales et son adresse de retour.
+
+    ```text
+    factorial(4) attend factorial(3), qui attend factorial(2)...
+    ```
+
+    Voir : [6. Récursivité, §6.4](../cours/index.md#64-pile-dappels-descente-et-retour).
+
+
 ??? note "struct"
     **Définition.** Type composé qui regroupe plusieurs champs sous un même nom.
 

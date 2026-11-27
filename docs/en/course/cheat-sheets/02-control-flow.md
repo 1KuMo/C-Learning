@@ -30,6 +30,15 @@ for (size_t i = 1; i <= n; i++) {
 }
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| Infinite loop | the condition never progresses | update `i` in the body |
+| Last item missed or out of bounds | `i < n` confused with `i <= n` | trace `i` for `0`, `n - 1` and `n` |
+| `else` branch never reached | `=` instead of `==`, or inverted condition | read the condition aloud |
+| `switch` falls through | missing `break` | add `break` or document the fall-through |
+
 ## Common mistakes
 
 !!! warning "`for (i = 0; i <= n; i++) t[i]`"

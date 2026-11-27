@@ -6,6 +6,17 @@
 
 > Énoncés sans corrigé fourni. [PDF source](02_Fonctions.pdf) : mêmes énoncés, conservé comme référence.
 
+!!! note "Préparation aux exercices 5-8 — récursivité"
+    Avant d’écrire du code, complétez ce questionnaire pour `fact`, `fib`, `pow_int` et `pgcd` :
+
+    1. Quel est le contrat de la fonction en une phrase ?
+    2. Quel est son cas de base ? Est-il atteignable depuis tout appel valide ?
+    3. Quelle mesure diminue strictement à chaque appel ? Voir [§6.3 Progression et terminaison](../../cours/index.md#63-progression-et-terminaison).
+    4. Quelle opération reste en attente pendant la descente ? Voir [§6.4 Pile d’appels](../../cours/index.md#64-pile-dappels-descente-et-retour).
+    5. Tracez ensuite `fact(3)` et la suite des appels de `pgcd(12, 8)` sur papier.
+
+    Pièges à repérer sans les corriger ici : `fact(n)` qui appelle `fact(n)`, un test `n != 1` avec `n == 0`, un appel récursif dont le résultat est ignoré, et `fib(n)` naïf qui recalcule les mêmes sous-problèmes. Méthode complète : [§6.9 Erreurs fréquentes et méthode de débogage](../../cours/index.md#69-erreurs-frequentes-et-methode-de-debogage).
+
 ## Exercice 1 — Fonction linéaire
 
 Énoncé. Écrire une fonction `f (x)` = 3x + 2 qui retourne la valeur pour un entier x.

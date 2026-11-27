@@ -34,6 +34,15 @@ int main(void) {
 }
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| Result changes at every run | variable read before initialisation | assign a value before reading |
+| `scanf` fails or corrupts memory | missing `&` | check the return value and pass `&x` |
+| Average printed as an integer | integer division before conversion | `5.0 / 2` or an explicit cast |
+| Compiler warning | format or execution path mismatch | fix it before running the program |
+
 ## Common mistakes
 
 !!! warning "`if (x = 3)`"

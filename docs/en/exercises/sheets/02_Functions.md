@@ -6,6 +6,17 @@
 
 > Statements only; no solutions are provided. [Source PDF](02_Functions.pdf) keeps the same statements as a reference.
 
+!!! note "Preparation for exercises 5-8 — recursion"
+    Before writing code, answer these questions for `fact`, `fib`, `pow_int` and `gcd`:
+
+    1. What is the function contract in one sentence?
+    2. What is its base case? Is it reachable from every valid call?
+    3. Which measure strictly decreases at each call? See [§6.3 Progress and termination](../../course/index.md#63-progress-and-termination).
+    4. Which operation is pending during descent? See [§6.4 Call stack](../../course/index.md#64-call-stack-descent-and-return).
+    5. Then trace `fact(3)` and the sequence of calls for `gcd(12, 8)` on paper.
+
+    Traps to identify without solving them here: `fact(n)` calling `fact(n)`, a test `n != 1` when `n == 0`, a recursive call whose result is ignored, and naive `fib(n)` recomputing the same subproblems. Full routine: [§6.9 Common mistakes and a debugging routine](../../course/index.md#69-common-mistakes-and-a-debugging-routine).
+
 ## Exercise 1 — Linear function
 
 Statement. Write a function `f (x)` = 3x + 2 that returns the value for an integer x.

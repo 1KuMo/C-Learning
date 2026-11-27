@@ -37,6 +37,15 @@ if (new_n == 0) {
 /* tailles mises à jour seulement après succès */
 ```
 
+## Diagnostic rapide
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| Crash dès `*p` | `p` non initialisé ou `NULL` | initialiser avec `&x` ou `malloc`, puis tester |
+| Double libération | pointeur laissé après `free` | `free(p); p = NULL;` |
+| Ancien bloc perdu après `realloc` | affectation directe à `p` | utiliser `tmp`, puis vérifier avant de remplacer |
+| Écriture écrase une zone aléatoire | `malloc` non vérifié | tester `p != NULL` avant d’écrire |
+
 ## Erreurs fréquentes
 
 !!! warning "`p = realloc(p, n);`"

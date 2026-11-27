@@ -29,6 +29,15 @@ void push_front(Node **head, int v) {
 }
 ```
 
+## Quick diagnostics
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| List stays empty after `push_front(head, v)` | `head` passed by value | `push_front(&head, v)` with `Node **head` |
+| Node lost after deletion | next node not saved | keep `next` before `free` |
+| Binary search gives a wrong answer | array unsorted or bound computed badly | sort first, then `lo + (hi - lo) / 2` |
+| Memory leak | nodes never freed | traverse and `free` every node |
+
 ## Common mistakes
 
 !!! warning "`push_front(head, v)` with `head` by value"
