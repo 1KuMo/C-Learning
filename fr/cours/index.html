@@ -1,0 +1,3859 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A structured C programming study guide">
+      
+      
+      
+        <link rel="canonical" href="https://1kumo.github.io/C-Learning/fr/cours/">
+      
+      
+        <link rel="prev" href="../glossaire/">
+      
+      
+        <link rel="next" href="aide-memoire/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>C - Cours principal - C Programming Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0-programmer-et-compiler" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="C Programming Course" class="md-header__button md-logo" aria-label="C Programming Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C Programming Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              C - Cours principal
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/1KuMo/C-Learning" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C Programming Course" class="md-nav__button md-logo" aria-label="C Programming Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C Programming Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/1KuMo/C-Learning" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Français
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Français
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C - Cours principal
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C - Cours principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-programmer-et-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Programmer et compiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-variables-types-et-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Variables, types et expressions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Variables, types et expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entree-et-sortie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entrée et sortie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operateurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opérateurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-conditions-et-boucles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Conditions et boucles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-algorithmes-elementaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Algorithmes élémentaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Algorithmes élémentaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accumuler-et-compter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accumuler et compter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-maximum-et-moyenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimum, maximum et moyenne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#echanger-deux-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Échanger deux valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chiffres-dun-entier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chiffres d'un entier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tableaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tableaux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tableaux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-tableau-passe-a-une-fonction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un tableau passé à une fonction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tableaux-multidimensionnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tableaux multidimensionnels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fonctions-et-procedures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Fonctions et procédures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Fonctions et procédures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plusieurs-resultats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plusieurs résultats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recursivite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Récursivité
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Récursivité">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-lidee-recursive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 L'idée récursive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cas-de-base-et-cas-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Cas de base et cas limites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-progression-et-terminaison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Progression et terminaison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-pile-dappels-descente-et-retour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Pile d'appels, descente et retour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-valeurs-de-retour-et-combinaison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Valeurs de retour et combinaison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-recursivite-a-plusieurs-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Récursivité à plusieurs paramètres
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-recursivite-sur-les-tableaux-et-les-intervalles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Récursivité sur les tableaux et les intervalles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-recursivite-ou-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Récursivité ou itération
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-erreurs-frequentes-et-methode-de-debogage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 Erreurs fréquentes et méthode de débogage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pointeurs-et-adresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pointeurs et adresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pointeurs et adresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arithmetique-de-pointeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arithmétique de pointeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#const-avec-pointeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        const avec pointeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-chaines-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Chaînes de caractères
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-allocation-dynamique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Allocation dynamique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-structures-et-typedef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Structures et typedef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-fonctions-de-bibliotheque-callbacks-et-qsort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Fonctions de bibliothèque, callbacks et qsort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-listes-chainees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Listes chaînées
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-recherche-et-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Recherche et tri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Recherche et tri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recherches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recherches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tris-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tris de base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tris-avances-vus-dans-le-perimetre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tris avancés vus dans le périmètre
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossaire-express" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossaire express
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credit-et-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crédit et provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="aide-memoire/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aide-mémoire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/01-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Bases et types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/02-controle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Conditions et boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/03-tableaux-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Tableaux et chaînes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/04-fonctions-recursivite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Fonctions et récursivité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/05-pointeurs-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Pointeurs et mémoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/06-structures-callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Structures et callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/07-listes-tri-recherche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Listes, recherche et tri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aide-memoire/08-fichiers-erreurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire — Fichiers et erreurs fréquentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="annexe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../exercices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/01_Variables_Si_Boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Affectation, Algorithmes de base et C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/02_Fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctions &amp; Procédures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/03_Pointeurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20 Exercices — Pointeurs, Fonctions &amp; Procédures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/04_Fonctions-Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structures, fonctions &amp; procédures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/05_Fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestion de fichiers (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercices/fiches/06_Tri-Recherche-Listes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tri, Recherche &amp; Listes (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aller-plus-loin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aller plus loin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../en/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    English
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C - Core course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../en/course/cheat-sheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheat sheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/01-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Basics and types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/02-control-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Conditions and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/03-arrays-strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Arrays and strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/04-functions-recursion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Functions and recursion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/05-pointers-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Pointers and memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/06-structs-callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Structures and callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/07-lists-sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Lists, searching and sorting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/cheat-sheets/08-files-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet — Files and common errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/course/appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../en/exercises/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercises
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercises
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/01_Variables_IF_Loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment, Basic Algorithms and C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/02_Functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions &amp; Procedures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/03_Pointers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20 Exercises — Pointers, Functions &amp; Procedures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/04_Functions-Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structures, Functions &amp; Procedures (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/05_Files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Handling (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/exercises/sheets/06_Sort-Search-Lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorting, Searching &amp; Lists (Algo + C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/beyond-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond the core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../en/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-programmer-et-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Programmer et compiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-variables-types-et-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Variables, types et expressions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Variables, types et expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entree-et-sortie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entrée et sortie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operateurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opérateurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-conditions-et-boucles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Conditions et boucles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-algorithmes-elementaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Algorithmes élémentaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Algorithmes élémentaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accumuler-et-compter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accumuler et compter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-maximum-et-moyenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimum, maximum et moyenne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#echanger-deux-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Échanger deux valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chiffres-dun-entier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chiffres d'un entier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tableaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tableaux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tableaux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-tableau-passe-a-une-fonction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un tableau passé à une fonction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tableaux-multidimensionnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tableaux multidimensionnels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fonctions-et-procedures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Fonctions et procédures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Fonctions et procédures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plusieurs-resultats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plusieurs résultats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recursivite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Récursivité
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Récursivité">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-lidee-recursive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 L'idée récursive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cas-de-base-et-cas-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Cas de base et cas limites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-progression-et-terminaison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Progression et terminaison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-pile-dappels-descente-et-retour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Pile d'appels, descente et retour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-valeurs-de-retour-et-combinaison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Valeurs de retour et combinaison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-recursivite-a-plusieurs-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Récursivité à plusieurs paramètres
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-recursivite-sur-les-tableaux-et-les-intervalles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Récursivité sur les tableaux et les intervalles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-recursivite-ou-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Récursivité ou itération
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-erreurs-frequentes-et-methode-de-debogage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 Erreurs fréquentes et méthode de débogage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pointeurs-et-adresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pointeurs et adresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pointeurs et adresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arithmetique-de-pointeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arithmétique de pointeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#const-avec-pointeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        const avec pointeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-chaines-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Chaînes de caractères
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-allocation-dynamique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Allocation dynamique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-structures-et-typedef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Structures et typedef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-fonctions-de-bibliotheque-callbacks-et-qsort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Fonctions de bibliothèque, callbacks et qsort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-listes-chainees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Listes chaînées
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-recherche-et-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Recherche et tri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Recherche et tri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recherches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recherches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tris-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tris de base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tris-avances-vus-dans-le-perimetre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tris avancés vus dans le périmètre
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossaire-express" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossaire express
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credit-et-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crédit et provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Français
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="c-cours-de-base">C — Cours de base</h1>
+<blockquote>
+<p>Ce document est un support de révision original, organisé pour couvrir les thèmes des exercices de programmation C fournis. Il s'appuie sur les sujets du cours de Tatiana Aubonnet, sans reproduire ses diapositives.</p>
+<p><strong>Parcours du cours</strong> : ce cours se lit de façon continue. Le sommaire à droite permet de rejoindre directement une notion ; les fiches et les exercices restent accessibles à la fin de chaque chapitre.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Chapitres</th>
+<th>Ce que vous devez savoir faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fondations</td>
+<td><a href="./#0-programmer-et-compiler">0. Compiler</a> · <a href="./#1-variables-types-et-expressions">1. Types</a> · <a href="./#2-conditions-et-boucles">2. Boucles</a> · <a href="./#3-algorithmes-elementaires">3. Algorithmes simples</a></td>
+<td>Lire, écrire, compiler et tracer un petit programme.</td>
+</tr>
+<tr>
+<td>Données</td>
+<td><a href="./#4-tableaux">4. Tableaux</a> · <a href="./#8-chaines-de-caracteres">8. Chaînes</a></td>
+<td>Parcourir, indexer et respecter les capacités.</td>
+</tr>
+<tr>
+<td>Découpage du programme</td>
+<td><a href="./#5-fonctions-et-procedures">5. Fonctions</a> · <a href="./#6-recursivite">6. Récursivité</a></td>
+<td>Encapsuler une tâche, raisonner sur un appel et tracer un retour.</td>
+</tr>
+<tr>
+<td>Adresses et mémoire</td>
+<td><a href="./#7-pointeurs-et-adresses">7. Pointeurs</a> · <a href="./#9-allocation-dynamique">9. Allocation</a> · <a href="./#10-structures-et-typedef">10. Structures</a></td>
+<td>Modéliser l’état de la mémoire et respecter la propriété des blocs.</td>
+</tr>
+<tr>
+<td>Algorithmique</td>
+<td><a href="./#11-fonctions-de-bibliotheque-callbacks-et-qsort">11. Callbacks et qsort</a> · <a href="./#12-listes-chainees">12. Listes</a> · <a href="./#13-recherche-et-tri">13. Recherche et tri</a></td>
+<td>Choisir une structure et expliquer une étape d’algorithme.</td>
+</tr>
+<tr>
+<td>Entrées/sorties</td>
+<td><a href="./#14-fichiers">14. Fichiers</a> · <a href="./#annexes">Annexes</a></td>
+<td>Lire un flux sans confondre fin de fichier et erreur.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0-programmer-et-compiler">0. Programmer et compiler</h2>
+<p>Un programme suit généralement ce cycle : comprendre le problème, définir les entrées/sorties, choisir un algorithme, coder, compiler, tester et corriger.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-Wpedantic<span class="w"> </span>-g<span class="w"> </span>main.c<span class="w"> </span>-o<span class="w"> </span>main
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>./main
+</span></code></pre></div>
+<ul>
+<li><code>-std=c11</code> : utiliser C11 pour la compatibilité ; <code>-std=c23</code> convient avec un compilateur compatible C23.</li>
+<li><code>-Wall -Wextra -Wpedantic</code> : activer les avertissements utiles.</li>
+<li><code>-g</code> : informations de débogage.</li>
+<li>Si le programme utilise <code>&lt;math.h&gt;</code> (par exemple <code>sqrt</code>), ajouter <code>-lm</code> après le nom du programme : <code>gcc ... main.c -o main -lm</code>.</li>
+</ul>
+<p>Le premier exemple est un programme complet. Les suivants sont des extraits : ajouter les en-têtes nécessaires (<code>&lt;stdio.h&gt;</code>, <code>&lt;stdlib.h&gt;</code>, <code>&lt;stddef.h&gt;</code>, <code>&lt;stdint.h&gt;</code>, <code>&lt;string.h&gt;</code>, <code>&lt;limits.h&gt;</code>, <code>&lt;ctype.h&gt;</code>, <code>&lt;math.h&gt;</code>) et placer les instructions dans une fonction.</p>
+<p>Un programme minimal :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello, world!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/01-bases/">Aide-mémoire — Bases et types</a> · <a href="../exercices/fiches/01_Variables_Si_Boucles/">Exercices — fiche 1</a>.</p>
+</blockquote>
+<h2 id="1-variables-types-et-expressions">1. Variables, types et expressions</h2>
+<p>Une variable possède un type, un nom, une valeur et une durée de vie. En C, les types courants sont <code>char</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code> et les types dérivés. Utiliser <code>sizeof(type)</code> pour connaître la taille en octets (elle dépend de la plateforme).</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kt">double</span><span class="w"> </span><span class="n">moyenne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">14.25</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">char</span><span class="w"> </span><span class="n">lettre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="entree-et-sortie">Entrée et sortie</h3>
+<p><code>printf</code> affiche ; <code>scanf</code> lit et doit recevoir l'adresse des variables à remplir.</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Entrée invalide</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">printf</span><span class="p">(</span><span class="s">"n = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+</span></code></pre></div>
+Formats fréquents : <code>%d</code> / <code>%i</code> int, <code>%u</code> unsigned, <code>%ld</code> long, <code>%f</code> float/double à <code>printf</code>, <code>%f</code> float à <code>scanf</code>, <code>%lf</code> double à <code>scanf</code>, <code>%c</code> caractère, <code>%s</code> chaîne, <code>%zu</code> pour <code>size_t</code>. <code>size_t</code> est le type non signé des tailles et indices, défini dans <code>&lt;stddef.h&gt;</code>. Ne pas utiliser un format incompatible avec le type.</p>
+<h3 id="operateurs">Opérateurs</h3>
+<ul>
+<li>Arithmétiques : <code>+ - * / %</code> (<code>%</code> pour entiers).</li>
+<li>Comparaison : <code>== != &lt; &lt;= &gt; &gt;=</code> (une comparaison produit 0 ou 1).</li>
+<li>Logiques : <code>&amp;&amp; || !</code> (court-circuit).</li>
+<li>Affectation : <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>.</li>
+<li>Incrément : <code>++i</code>, <code>i++</code> (la valeur de l'expression diffère dans certains contextes).</li>
+<li>Conversion : <code>int x = (int)3.8;</code> tronque vers zéro.</li>
+</ul>
+<p>Attention à la division entière : <code>7 / 2</code> vaut <code>3</code>; <code>7.0 / 2</code> vaut <code>3.5</code>. Éviter les dépassements d'entiers et les divisions par zéro. Les priorités peuvent être rendues explicites avec des parenthèses.</p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — <code>=</code> ou <code>==</code></p>
+<p><code>if (x = 3)</code> affecte 3 puis teste la valeur ; utilisez <code>if (x == 3)</code> pour comparer.
+Avec <code>scanf</code>, <code>scanf("%d", x)</code> (sans <code>&amp;</code>) écrit à une adresse invalide ; la forme correcte est <code>scanf("%d", &amp;x)</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/01-bases/">Aide-mémoire — Bases et types</a> · <a href="../exercices/fiches/01_Variables_Si_Boucles/">Exercices — fiche 1</a>.</p>
+</blockquote>
+<h2 id="2-conditions-et-boucles">2. Conditions et boucles</h2>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>switch</code> convient à une sélection parmi des valeurs discrètes; chaque <code>case</code> se termine généralement par <code>break</code>.</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* répétition connue */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">condition</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* répéter tant que vrai */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">do</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* corps exécuté au moins une fois */</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">condition</span><span class="p">);</span>
+</span></code></pre></div>
+<code>break</code> quitte la boucle ou le switch courant; <code>continue</code> passe à l'itération suivante. Vérifier les conditions d'arrêt pour éviter les boucles infinies.</p>
+<p><a href="../exercices/fiches/01_Variables_Si_Boucles/">Fiche d'exercices — Variables, conditions et boucles</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/02-controle/">Aide-mémoire — Conditions et boucles</a>.</p>
+</blockquote>
+<h2 id="3-algorithmes-elementaires">3. Algorithmes élémentaires</h2>
+<h3 id="accumuler-et-compter">Accumuler et compter</h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>L’invariant de cette boucle est : avant l’itération <code>i</code>, <code>sum</code> contient <code>1 + ... + (i-1)</code> et <code>count</code> vaut <code>i - 1</code>. Après l’itération, ils contiennent la somme jusqu’à <code>i</code> et <code>i</code>. Vérifier cet invariant explique pourquoi l’initialisation à <code>0</code> et la condition <code>i &lt;= n</code> sont correctes.</p>
+<h3 id="minimum-maximum-et-moyenne">Minimum, maximum et moyenne</h3>
+<p>Pour un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> non vide, initialiser <code>min</code> et <code>max</code> à son premier élément, puis parcourir le reste. La moyenne se calcule avec une somme de type approprié et une division flottante : <code>(double)sum / n</code>. Ne jamais supposer que la somme tient forcément dans <code>int</code>.</p>
+<h3 id="echanger-deux-valeurs">Échanger deux valeurs</h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">swap_int</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Ici <code>int *a</code> est un paramètre <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> et <code>*a</code> désigne la valeur pointée : le détail arrive au <a href="#7-pointeurs-et-adresses">chapitre 7</a>.</p>
+<h3 id="chiffres-dun-entier">Chiffres d'un entier</h3>
+<p>Le dernier chiffre d'un entier positif est <code>n % 10</code>; retirer ce chiffre avec <code>n /= 10</code>. Prévoir le cas zéro et les nombres négatifs, notamment <code>INT_MIN</code> qui ne peut pas être simplement nié dans un <code>int</code>.</p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/02-controle/">Aide-mémoire — Conditions et boucles</a> · <a href="../exercices/fiches/01_Variables_Si_Boucles/">Exercices — fiche 1</a>.</p>
+</blockquote>
+<h2 id="4-tableaux">4. Tableaux</h2>
+<p>Un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> statique contient des éléments du même type contigus en mémoire. Ses indices vont de <code>0</code> à <code>n-1</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+</span></code></pre></div>
+<p>Le C ne vérifie pas automatiquement les bornes. Tout accès hors limites est un comportement indéfini. Une fonction recevant un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> doit aussi recevoir sa taille :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">print_array</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="un-tableau-passe-a-une-fonction">Un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> passé à une fonction</h3>
+<p>Dans <code>void print_array(const int a[], size_t n)</code>, le paramètre <code>a</code> est ajusté en <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> vers le premier élément : la taille du <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> appelant n’est pas transmise avec lui. Ainsi <code>sizeof a</code> dans <code>print_array</code> donne la taille d’un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr>, pas <code>n * sizeof(int)</code>. La taille doit donc toujours être un paramètre distinct.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">print_array</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="cm">/* a pointe sur a[0] ; n est la seule source de la longueur. */</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="tableaux-multidimensionnels">Tableaux multidimensionnels</h3>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">matrix</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">},{</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">}};</span>
+</span></code></pre></div>
+Parcours : boucle sur les lignes, puis les colonnes. En mémoire, un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> C est rangé en ordre row-major (ligne par ligne). Pour une matrice carrée aplatie de dimension <code>N</code>, l'élément <code>(i,j)</code> correspond à <code>a[i * N + j]</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — indice hors limites</p>
+<p>Un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> de <code>n</code> éléments va de <code>t[0]</code> à <code>t[n - 1]</code>. <code>t[n]</code> est hors limites ; la boucle doit utiliser <code>i &lt; n</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/03-tableaux-chaines/">Aide-mémoire — Tableaux et chaînes</a> · <a href="../exercices/fiches/01_Variables_Si_Boucles/">Exercices — fiche 1</a>.</p>
+</blockquote>
+<h2 id="5-fonctions-et-procedures">5. Fonctions et procédures</h2>
+<p>Une fonction encapsule une tâche et possède un type de retour. Une fonction <code>void</code> ne retourne pas de valeur. Les prototypes annoncent la signature avant utilisation.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">max3</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">max3</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Les arguments sont transmis par valeur : modifier un paramètre simple ne modifie pas la variable appelante. Pour modifier une variable de l'appelant, transmettre un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr>. Les variables locales sont limitées à leur bloc. Éviter les variables globales pour l'état ordinaire.</p>
+<p>Par exemple, dans <code>max3(2, 7, 5)</code>, <code>m</code> vaut d’abord <code>7</code>, puis la fonction retourne <code>7</code>. Chaque appel possède ses propres paramètres et variables locales.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">swap_wrong</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Cette fonction échange seulement deux copies : <code>x</code> et <code>y</code> chez l’appelant ne changent pas. La version correcte avec des pointeurs arrive au chapitre 7.</p>
+<h3 id="plusieurs-resultats">Plusieurs résultats</h3>
+<p>Le C retourne une valeur unique directement. Pour produire plusieurs résultats, utiliser des paramètres pointeurs de sortie, une structure retournée, ou remplir un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> de sortie (le C ne retourne pas de <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> par valeur).</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">max</span><span class="p">);</span>
+</span></code></pre></div>
+Toujours vérifier les préconditions (par exemple <code>n &gt; 0</code> et pointeurs valides).</p>
+<p><a href="../exercices/fiches/02_Fonctions/">Fiche d'exercices — Fonctions</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/04-fonctions-recursivite/">Aide-mémoire — Fonctions et récursivité</a>.</p>
+</blockquote>
+<h2 id="6-recursivite">6. Récursivité</h2>
+<p>Une fonction récursive s'appelle elle-même. Ce n'est pas une boucle déguisée : elle résout un problème en se confiant un <strong>problème plus petit du même type</strong>, puis recombine le résultat.</p>
+<p>Avant d'écrire le code, trois questions suffisent :</p>
+<ol>
+<li>Quel est le <strong><abbr title="Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel.">cas de base</abbr></strong>, c'est-à-dire le cas le plus petit que l'on sait résoudre directement ?</li>
+<li>Quel appel plus petit fait-on ?</li>
+<li>Quelle valeur ou quelle action reste-t-il à faire après le retour de cet appel ?</li>
+</ol>
+<h3 id="61-lidee-recursive">6.1 L'idée récursive</h3>
+<p>Commencer par un exemple sans valeur de retour permet de voir l'auto-appel seul :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kt">void</span><span class="w"> </span><span class="nf">countdown</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">       </span><span class="cm">/* cas de base */</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%u "</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="n">countdown</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">          </span><span class="cm">/* problème plus petit */</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>countdown(3)</code> affiche <code>3 2 1</code>. L'exécution ne « tourne pas en boucle » dans une seule frame : chaque appel possède sa propre variable <code>n</code>. L'appel courant attend que l'appel suivant soit terminé avant de continuer.</p>
+<p><strong>Contrat de <code>countdown(n)</code></strong> : afficher les entiers de <code>n</code> jusqu'à <code>1</code>, ou ne rien faire si <code>n == 0</code>.</p>
+<h3 id="62-cas-de-base-et-cas-limites">6.2 Cas de base et cas limites</h3>
+<p>Le <abbr title="Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel.">cas de base</abbr> doit être <strong>atteignable</strong> depuis tout appel valide. Il peut être unique ou multiple :</p>
+<ul>
+<li>factorial : <code>n == 0</code> ou <code>n == 1</code> donnent directement <code>1</code> ;</li>
+<li>Fibonacci : <code>n == 0</code> donne <code>0</code> et <code>n == 1</code> donne <code>1</code> ;</li>
+<li>intervalle vide : <code>n == 0</code> ou <code>lo &gt;= hi</code> donnent <code>0</code> ou « pas trouvé ».</li>
+</ul>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">              </span><span class="cm">/* cas de base */</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">       </span><span class="cm">/* appel plus petit + combinaison */</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Avec un <code>unsigned long long</code> de 64 bits, seules les factorielles de <code>0</code> à <code>20</code> sont représentables. Au-delà, le résultat est faux par débordement : il faut le rejeter ou utiliser une autre représentation.</p>
+<h3 id="63-progression-et-terminaison">6.3 Progression et terminaison</h3>
+<p>Il faut toujours pouvoir nommer une <strong>mesure qui diminue strictement</strong> d'un appel au suivant. C'est cette mesure, et non la seule présence d'un <code>if</code>, qui garantit la terminaison.</p>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Appel récursif</th>
+<th>Mesure qui diminue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>factorial(n)</code></td>
+<td><code>factorial(n - 1)</code></td>
+<td><code>n</code></td>
+</tr>
+<tr>
+<td><code>pgcd(a, b)</code></td>
+<td><code>pgcd(b, a % b)</code></td>
+<td><code>b</code>, car <code>a % b &lt; b</code></td>
+</tr>
+<tr>
+<td><code>pow_int(a, n)</code></td>
+<td><code>pow_int(a, n / 2)</code></td>
+<td><code>n/2</code></td>
+</tr>
+<tr>
+<td><code>sum_prefix(a, n)</code></td>
+<td><code>sum_prefix(a, n - 1)</code></td>
+<td><code>n</code></td>
+</tr>
+<tr>
+<td>recherche sur <code>[lo, hi)</code></td>
+<td><code>[lo, mid)</code> ou <code>[mid+1, hi)</code></td>
+<td><code>hi - lo</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — progression absente</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">fact</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">          </span><span class="cm">/* n ne diminue jamais */</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">}</span>
+</span></code></pre></div>
+Le <abbr title="Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel.">cas de base</abbr> existe, mais n'est jamais atteint : la <abbr title="Zone de mémoire qui réserve les paramètres, variables locales et adresse de retour de chaque appel.">pile d'appels</abbr> se remplit jusqu'à l'épuisement.
+Correction : <code>return n * fact(n - 1);</code>.</p>
+</div>
+<h3 id="64-pile-dappels-descente-et-retour">6.4 Pile d'appels, descente et retour</h3>
+<p>À chaque appel, le compilateur réserve une <strong><abbr title="Zone de mémoire qui réserve les paramètres, variables locales et adresse de retour de chaque appel.">pile d'appels</abbr></strong> : une zone contenant les paramètres, la variable locale et l'adresse de retour de cet appel. Traçons <code>factorial(4)</code>.</p>
+<p><strong>Phase de descente :</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Profondeur</th>
+<th>Appel</th>
+<th style="text-align: right;"><code>n</code></th>
+<th>Opération en attente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>factorial(4)</code></td>
+<td style="text-align: right;">4</td>
+<td><code>4 * factorial(3)</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>factorial(3)</code></td>
+<td style="text-align: right;">3</td>
+<td><code>3 * factorial(2)</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>factorial(2)</code></td>
+<td style="text-align: right;">2</td>
+<td><code>2 * factorial(1)</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>factorial(1)</code></td>
+<td style="text-align: right;">1</td>
+<td>aucun appel, retour <code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase de retour :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>factorial(2) = 2 * 1 = 2
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>factorial(3) = 3 * 2 = 6
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>factorial(4) = 4 * 6 = 24
+</span></code></pre></div>
+<p>Le dernier appel est le premier à rendre sa valeur : c'est une structure LIFO (<em>last in, first out</em>). L'opération en attente est exécutée pendant le retour, pas pendant la descente.</p>
+<p>Une profondeur trop grande épuise la pile. En C, ne supposez pas que le compilateur transformera automatiquement une récursion terminale en boucle.</p>
+<h3 id="65-valeurs-de-retour-et-combinaison">6.5 Valeurs de retour et combinaison</h3>
+<p>La valeur calculée par un appel peut être combinée de trois façons :</p>
+<ul>
+<li><strong>une multiplication avec un appel</strong> : <code>n * factorial(n - 1)</code> ;</li>
+<li><strong>deux appels indépendants</strong> : <code>fib(n - 1) + fib(n - 2)</code> ;</li>
+<li><strong>diviser, résoudre, fusionner</strong> : le tri fusion, vu plus loin.</li>
+</ul>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Ici, chaque niveau crée deux appels. <code>fib(5)</code> ne fait pas seulement « cinq étapes » : il recalcule plusieurs fois les mêmes sous-problèmes. Le résultat est juste, le coût est exponentiel. La version itérative de la <a href="../exercices/fiches/01_Variables_Si_Boucles/">fiche 1</a> est préférable dès que la performance compte.</p>
+<h3 id="66-recursivite-a-plusieurs-parametres">6.6 Récursivité à plusieurs paramètres</h3>
+<p>Plusieurs paramètres ne changent pas la méthode : on identifie celui ou ceux qui portent la progression, et on vérifie les invariants.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="nf">pgcd</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pgcd</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>pgcd(12, 8)</code> donne <code>pgcd(8, 4)</code>, puis <code>pgcd(4, 0)</code>, puis <code>4</code>. La mesure qui diminue est <code>b</code> : le reste <code>a % b</code> est toujours strictement plus petit que <code>b</code>.</p>
+<p>La puissance rapide montre une combinaison différée :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">pow_int</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">        </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pow_int</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* combinaison après le retour */</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pow_int</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Quand <code>n</code> est pair, on ne fait pas deux appels : on calcule une fois <code>a^(n/2)</code>, puis on élève le résultat au carré.</p>
+<h3 id="67-recursivite-sur-les-tableaux-et-les-intervalles">6.7 Récursivité sur les tableaux et les intervalles</h3>
+<p>Les tableaux sont déjà connus au chapitre 4. Une somme de préfixe évite toute arithmétique de <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> et montre comment transmettre la taille :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">sum_prefix</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">              </span><span class="cm">/* tableau vide */</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">a</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sum_prefix</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>sum_prefix(a, 3)</code> traite <code>a[2]</code>, puis <code>a[1]</code>, puis <code>a[0]</code>. La mesure qui diminue est <code>n</code>.</p>
+<p>Une recherche sur intervalle semi-ouvert <code>[lo, hi)</code> utilise deux bornes :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">find_rec</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">            </span><span class="cm">/* intervalle vide */</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">find_rec</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">find_rec</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>L'invariant est « la zone encore à examiner est exactement <code>[lo, hi)</code> ». À chaque appel, cette zone diminue. C'est le modèle utilisé par le tri fusion de la <a href="../exercices/fiches/06_Tri-Recherche-Listes/">fiche 6</a>.</p>
+<h3 id="68-recursivite-ou-iteration">6.8 Récursivité ou itération</h3>
+<p>Les deux versions calculent la même somme, mais pas de la même manière :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Itératif</label><label for="__tabbed_1_2">Récursif</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">sum_loop</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">sum_prefix</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">a</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sum_prefix</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Choisir la récursivité quand la structure du problème est naturellement récursive (arbre, intervalle qui se divise, liste). Choisir la boucle quand la profondeur peut être grande ou que le même sous-problème serait recalculé plusieurs fois. Comparer aussi la lisibilité : une récursion claire vaut mieux qu'une boucle avec un état difficile à suivre, mais pas l'inverse.</p>
+<p>Voir aussi <a href="../aller-plus-loin/#2-recursion-arbre-dappels-cout-et-alternatives">Aller plus loin, §2</a> pour le coût et les arbres d'appels.</p>
+<h3 id="69-erreurs-frequentes-et-methode-de-debogage">6.9 Erreurs fréquentes et méthode de débogage</h3>
+<table>
+<thead>
+<tr>
+<th>Erreur</th>
+<th>Pourquoi ça échoue</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fact(n)</code> sans <abbr title="Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel.">cas de base</abbr></td>
+<td>aucun appel ne s'arrête</td>
+<td>ajouter <code>if (n &lt;= 1) return 1;</code></td>
+</tr>
+<tr>
+<td><code>return fact(n);</code></td>
+<td>la mesure ne diminue pas</td>
+<td>appeler sur <code>n - 1</code>, <code>n/2</code> ou un intervalle plus court</td>
+</tr>
+<tr>
+<td><code>if (n != 1) return n * fact(n - 1);</code></td>
+<td>avec <code>n == 0</code>, <code>n - 1</code> devient <code>UINT_MAX</code></td>
+<td>tester <code>n &lt;= 1</code> <strong>avant</strong> de soustraire</td>
+</tr>
+<tr>
+<td>appel récursif sans <code>return</code></td>
+<td>la valeur calculée est perdue</td>
+<td><code>return</code> explicite sur chaque chemin</td>
+</tr>
+<tr>
+<td><code>fib(n)</code> naïf</td>
+<td>sous-problèmes recalculés</td>
+<td>version itérative ou mémoïsation</td>
+</tr>
+</tbody>
+</table>
+<p>Méthode pratique en cinq étapes :</p>
+<ol>
+<li>Écrire le contrat de la fonction en une phrase.</li>
+<li>Nommer le <abbr title="Cas le plus petit d’un problème récursif, résolu directement sans nouvel appel.">cas de base</abbr> et vérifier qu'il est atteignable.</li>
+<li>Nommer la mesure qui diminue strictement.</li>
+<li>Tracer à la main <code>n = 0</code>, <code>n = 1</code> et <code>n = 2</code> en notant l'opération en attente.</li>
+<li>Compiler avec <code>-Wall -Wextra -Wpedantic</code> : un chemin sans <code>return</code> est un avertissement à corriger, pas une opinion.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — <code>return</code> oublié</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">fact</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">                </span><span class="cm">/* résultat calculé puis ignoré */</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                   </span><span class="cm">/* tous les n &gt; 1 donnent 1 */</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="p">}</span>
+</span></code></pre></div>
+Correction : <code>return n * fact(n - 1);</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/04-fonctions-recursivite/">Aide-mémoire — Fonctions et récursivité</a> · <a href="../exercices/fiches/02_Fonctions/">Exercices — fiche 2, exercices 5-8 et préparation</a> · <a href="../exercices/fiches/06_Tri-Recherche-Listes/">Exercices — fiche 6, tri fusion</a>.</p>
+</blockquote>
+<h2 id="7-pointeurs-et-adresses">7. Pointeurs et adresses</h2>
+<p>Un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> contient une adresse d'objet (ou vaut <code>NULL</code>). <code>&amp;x</code> donne l'adresse de <code>x</code>; <code>*p</code> accède à l'objet pointé.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">;</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w"> </span><span class="c1">// x devient 50</span>
+</span></code></pre></div>
+<p>Représentation simplifiée :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>x : [ 50 ]      p : [ adresse de x ]
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>        ^                     |
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>        +---- *p -------------+
+</span></code></pre></div>
+<p><code>&amp;x</code> donne l’adresse de la case <code>x</code> ; <code>*p</code> désigne cette même case. Les deux opérations sont inverses.</p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> non initialisé</p>
+<p><code>int *p; *p = 3;</code> écrit à une adresse quelconque : comportement indéfini.
+Correction : initialiser <code>p</code> avec <code>&amp;x</code>, <code>malloc</code>, ou <code>NULL</code>, puis vérifier avant déréférencement.</p>
+</div>
+<p>Ne déréférencer qu'un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> valide, correctement aligné et pointant vers un objet vivant. <code>NULL</code> est une valeur sentinelle, pas une adresse utilisable. <code>%p</code> affiche une adresse : passer <code>(void *)p</code>.</p>
+<h3 id="arithmetique-de-pointeurs">Arithmétique de pointeurs</h3>
+<p>Si <code>p</code> pointe sur un élément d'un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr>, <code>p + 1</code> désigne l'élément suivant. L'arithmétique n'est valide qu'à l'intérieur du <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> ou juste après sa fin (sans déréférencer cette dernière position). L'indice <code>a[i]</code> équivaut à <code>*(a + i)</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="o">++</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* lire *p */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="const-avec-pointeurs"><code>const</code> avec pointeurs</h3>
+<ul>
+<li><code>const int *p</code> : on ne modifie pas l'int via <code>p</code>.</li>
+<li><code>int *const p</code> : l'adresse stockée dans <code>p</code> ne change pas.</li>
+<li><code>const int *const p</code> : ni l'adresse ni la valeur pointée ne changent via ce nom.</li>
+</ul>
+<p><a href="../exercices/fiches/03_Pointeurs/">Fiche d'exercices — Pointeurs</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/05-pointeurs-memoire/">Aide-mémoire — Pointeurs et mémoire</a>.</p>
+</blockquote>
+<h2 id="8-chaines-de-caracteres">8. Chaînes de caractères</h2>
+<p>Une chaîne C est un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> de <code>char</code> terminé par <code>\0</code>. Sa capacité doit inclure ce caractère terminal.</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ada"</span><span class="p">;</span>
+</span></code></pre></div>
+<code>strlen</code> compte les octets avant <code>\0</code> (pas les caractères Unicode en UTF-8) (sans compter le terminateur). <code>strcmp</code> compare lexicographiquement; <code>strcpy</code> copie mais exige que la destination soit assez grande; <code>strcat</code> ajoute et exige aussi une capacité suffisante. Préférer des opérations dont la taille est contrôlée, et vérifier les retours des fonctions d'entrée.</p>
+<p>Pour lire une ligne :
+<div class="language-c highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">128</span><span class="p">];</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fgets</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">stdin</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* traiter */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+Attention : <code>fgets</code> peut conserver le <code>\n</code>; la ligne peut être tronquée si le tampon est trop petit. Les chaînes manipulées en place peuvent utiliser deux pointeurs : lecture et écriture, avec l’écriture toujours à une position ≤ lecture.</p>
+<p>Retirer le <code>\n</code> conservé demande de vérifier ce qui a réellement été lu :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">128</span><span class="p">];</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fgets</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">stdin</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">line</span><span class="p">);</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="n">len</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="n">len</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="n">len</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w">        </span><span class="cm">/* ligne trop longue : le reste reste dans le flux. */</span>
+</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/03-tableaux-chaines/">Aide-mémoire — Tableaux et chaînes</a> · <a href="../exercices/fiches/02_Fonctions/">Exercices — fiche 2</a>.</p>
+</blockquote>
+<h2 id="9-allocation-dynamique">9. Allocation dynamique</h2>
+<p><code>malloc</code> réserve des octets; <code>calloc</code> réserve et initialise à zéro; <code>realloc</code> ajuste une réservation; <code>free</code> libère. Les fonctions d'allocation retournent <code>NULL</code> en cas d'échec.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="cm">/* utiliser a */</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Toujours vérifier les calculs de taille (risque de débordement), la réussite de l'allocation et libérer chaque allocation exactement une fois. <code>realloc</code> : utiliser un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> temporaire pour ne pas perdre l'ancien bloc en cas d'échec.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="cm">/* a vaut NULL ou possède un bloc ; new_n est de type size_t. */</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">new_n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">new_n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">SIZE_MAX</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="w">    </span><span class="cm">/* Gérer le débordement ; a reste inchangé. */</span>
+</span><span id="__span-34-7"><a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-34-8"><a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">realloc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">new_n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-34-9"><a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-34-10"><a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+</span><span id="__span-34-11"><a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-34-12"><a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a><span class="w">        </span><span class="cm">/* Gérer l'échec ; a reste valide. */</span>
+</span><span id="__span-34-13"><a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-34-14"><a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Inclure <code>&lt;stdlib.h&gt;</code> et <code>&lt;stdint.h&gt;</code>. Mettre à jour la taille/capacité logique uniquement après réussite. Un <code>realloc</code> de taille nulle a un comportement indéfini en C23.</p>
+<p>Un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> dynamique à deux dimensions peut être représenté par un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> de pointeurs (allocations séparées) ou par un bloc contigu. Le bloc contigu simplifie la libération et la localité mémoire.</p>
+<p>États possibles de <code>a</code> après une tentative de redimensionnement :</p>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>État de <code>a</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Succès</td>
+<td>nouveau bloc, ancien bloc libéré</td>
+</tr>
+<tr>
+<td>Échec (<code>tmp == NULL</code>)</td>
+<td>ancien bloc inchangé et toujours valide</td>
+</tr>
+<tr>
+<td><code>new_n == 0</code></td>
+<td><code>a</code> vaut <code>NULL</code> après libération</td>
+</tr>
+</tbody>
+</table>
+<p>Règle de propriété : la fonction qui reçoit un bloc alloué doit préciser si elle le libère ou le rend à l’appelant. Sans indication contraire, l’appelant libère le bloc reçu.</p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — <code>realloc</code></p>
+<p><code>p = realloc(p, n)</code> perd l’ancien bloc si l’allocation échoue. Utilisez un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> temporaire, traitez <code>n == 0</code> et vérifiez le débordement de <code>n * sizeof *p</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/05-pointeurs-memoire/">Aide-mémoire — Pointeurs et mémoire</a> · <a href="../exercices/fiches/03_Pointeurs/">Exercices — fiche 3</a>.</p>
+</blockquote>
+<h2 id="10-structures-et-typedef">10. Structures et <code>typedef</code></h2>
+<p>Une structure regroupe des champs de types différents.</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">grade</span><span class="p">;</span>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="p">}</span><span class="w"> </span><span class="n">Student</span><span class="p">;</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"Sam"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.5</span><span class="p">};</span>
+</span></code></pre></div>
+Accéder aux champs avec <code>s.grade</code>; via un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr>, utiliser <code>p-&gt;grade</code> (équivalent à <code>(*p).grade</code>). Les structures peuvent être passées par valeur ou par adresse. Utiliser un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> quand la fonction doit modifier l'objet ou éviter une copie.</p>
+<p>Structures courantes en exercices : point, rectangle, complexe, fraction, date, temps, étudiant, livre, compte, statistiques. Vérifier les invariants (ex. dénominateur non nul pour une fraction, solde et montants cohérents).</p>
+<p><a href="../exercices/fiches/04_Fonctions-Structures/">Fiche d'exercices — Structures</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/06-structures-callbacks/">Aide-mémoire — Structures et callbacks</a>.</p>
+</blockquote>
+<h2 id="11-fonctions-de-bibliotheque-callbacks-et-qsort">11. Fonctions de bibliothèque, callbacks et <code>qsort</code></h2>
+<p>Une fonction peut recevoir un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> vers une autre fonction (callback). Signature typique :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">apply_one</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">f</span><span class="p">)(</span><span class="kt">int</span><span class="p">));</span>
+</span></code></pre></div>
+<p><code>qsort</code> de <code>&lt;stdlib.h&gt;</code> prend une fonction de comparaison :</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">compare_ints</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w"> </span><span class="c1">// éviter x-y, qui peut déborder</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="p">}</span>
+</span></code></pre></div>
+Le comparateur retourne un nombre négatif, zéro ou positif. Ne pas retourner <code>x-y</code> pour des valeurs extrêmes. Pour ordre décroissant, inverser la logique de comparaison sans risque de débordement.</p>
+<p>Appel complet :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="kt">int</span><span class="w"> </span><span class="n">values</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">-2</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="n">qsort</span><span class="p">(</span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">compare_ints</span><span class="p">);</span>
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="cm">/* values contient maintenant -2, 0, 5, 9. */</span>
+</span></code></pre></div>
+<p>Les quatre arguments sont : l’adresse du premier élément, le nombre d’éléments, la taille d’un élément, puis le comparateur. Le comparateur doit être cohérent : si <code>cmp(a,b) &lt; 0</code>, alors <code>cmp(b,a) &gt; 0</code>.</p>
+<p><a href="../exercices/fiches/03_Pointeurs/">Fiche d'exercices — Callbacks et qsort</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — comparateur <code>qsort</code></p>
+<p>Après cast et déréférencement, ne retournez pas <code>x - y</code> : le résultat peut déborder. Utilisez <code>(x &gt; y) - (x &lt; y)</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/06-structures-callbacks/">Aide-mémoire — Structures et callbacks</a>.</p>
+</blockquote>
+<h2 id="12-listes-chainees">12. Listes chaînées</h2>
+<p>Une liste simplement chaînée est constituée de nœuds contenant une donnée et un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> vers le nœud suivant. La tête peut être <code>NULL</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">;</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">}</span><span class="w"> </span><span class="n">Node</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li>insertion en tête : nouveau nœud pointe vers l'ancienne tête, puis la tête change;</li>
+<li>insertion en queue : parcourir jusqu'au dernier nœud, ou conserver un <abbr title="Variable contenant l’adresse mémoire d’une autre variable.">pointeur</abbr> de queue;</li>
+<li>suppression : relier le précédent au suivant et libérer le nœud retiré;</li>
+<li>longueur : parcourir en comptant;</li>
+<li>inversion : maintenir <code>prev</code>, <code>current</code>, <code>next</code>;</li>
+<li>fusion de listes triées : avancer les deux curseurs en choisissant le plus petit;</li>
+<li>cycle : tortue-lièvre de Floyd, deux pointeurs avançant à vitesses différentes.</li>
+</ul>
+<p>Les fonctions qui modifient la tête doivent recevoir <code>Node **head</code> ou retourner la nouvelle tête. Ne jamais utiliser un nœud après <code>free</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="kt">void</span><span class="w"> </span><span class="nf">push_front</span><span class="p">(</span><span class="n">Node</span><span class="w"> </span><span class="o">**</span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="w">    </span><span class="n">n</span><span class="o">-&gt;</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="w">    </span><span class="n">n</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">head</span><span class="p">;</span>
+</span><span id="__span-40-8"><a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a><span class="w">    </span><span class="o">*</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-40-9"><a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Avec <code>Node **head</code>, on modifie l’appelant. Une suppression doit sauvegarder le maillon suivant avant de libérer :</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">remove_first</span><span class="p">(</span><span class="n">Node</span><span class="w"> </span><span class="o">**</span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">**</span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cur</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cur</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">value</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="p">(</span><span class="o">*</span><span class="n">cur</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cur</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">victim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">cur</span><span class="p">;</span>
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w">    </span><span class="o">*</span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">victim</span><span class="p">);</span>
+</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Invariant : <code>cur</code> désigne toujours l’adresse du maillon à examiner ; <code>*cur</code> est ce maillon ou <code>NULL</code>.</p>
+<p><a href="../exercices/fiches/06_Tri-Recherche-Listes/">Fiche d'exercices — Listes chaînées</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/07-listes-tri-recherche/">Aide-mémoire — Listes, recherche et tri</a>.</p>
+</blockquote>
+<h2 id="13-recherche-et-tri">13. Recherche et tri</h2>
+<h3 id="recherches">Recherches</h3>
+<ul>
+<li>Séquentielle : parcourir chaque élément, <code>O(n)</code>.</li>
+<li>Dichotomique : <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> trié requis; réduire l'intervalle à chaque étape, <code>O(log n)</code>.</li>
+<li>Min/max : un seul parcours, <code>O(n)</code>.</li>
+<li>Two-sum par deux pointeurs : sur <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> trié, déplacer gauche/droite selon la somme.</li>
+</ul>
+<h3 id="tris-de-base">Tris de base</h3>
+<ul>
+<li>Sélection : choisir le minimum de la partie non triée, <code>O(n²)</code>.</li>
+<li>Insertion : insérer chaque élément dans le préfixe trié, <code>O(n²)</code> au pire, stable.</li>
+<li>Bulles : échanges adjacents; arrêt anticipé si aucune permutation, <code>O(n²)</code> au pire.</li>
+</ul>
+<p>Trace de recherche dichotomique sur <code>[1, 3, 5, 7, 9, 11]</code>, avec <code>x = 9</code> :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Étape</th>
+<th style="text-align: right;"><code>lo</code></th>
+<th style="text-align: right;"><code>hi</code></th>
+<th style="text-align: right;"><code>mid</code></th>
+<th style="text-align: right;"><code>a[mid]</code></th>
+<th>Décision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td><code>lo = 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11</td>
+<td><code>hi = 5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td>trouvé</td>
+</tr>
+</tbody>
+</table>
+<p>Le milieu est calculé avec <code>lo + (hi - lo) / 2</code> pour éviter le débordement de <code>lo + hi</code>.</p>
+<p>Trace de fusion de <code>[4, 1, 3, 2]</code> : <code>[4,1]</code> et <code>[3,2]</code> deviennent <code>[1,4]</code> et <code>[2,3]</code>, puis la fusion donne <code>[1,2,3,4]</code>. La profondeur de division est logarithmique, chaque fusion traite linéairement les éléments.</p>
+<p>Les exercices 8-20 de la <a href="../exercices/fiches/06_Tri-Recherche-Listes/">fiche 6</a> supposent les méthodes ci-dessous ; lire d’abord <a href="../aller-plus-loin/#3-choisir-un-tri">Aller plus loin, §§3-7</a>.</p>
+<h3 id="tris-avances-vus-dans-le-perimetre">Tris avancés vus dans le périmètre</h3>
+<ul>
+<li>Merge sort : diviser, trier, fusionner; <code>O(n log n)</code>, stable, mémoire auxiliaire.</li>
+<li>Quicksort : partitionner autour d'un pivot; moyenne <code>O(n log n)</code>, pire <code>O(n²)</code>.</li>
+<li>Counting sort : adapté à une plage entière limitée <code>[0,k]</code>; <code>O(n+k)</code>.</li>
+<li>Radix LSD : traiter les chiffres de droite à gauche avec un tri stable; adapté aux entiers non négatifs dans sa forme simple.</li>
+<li>Heap sort : construire un tas max, extraire; <code>O(n log n)</code>, en place, non stable.</li>
+<li>Quickselect : partitionner pour trouver le k-ième élément, sans trier tout le <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr>.</li>
+<li>Déduplication : compacter les valeurs uniques d'un <abbr title="Suite contiguë d’éléments du même type, indicée de 0 à n-1.">tableau</abbr> trié en place.</li>
+</ul>
+<p><a href="../exercices/fiches/06_Tri-Recherche-Listes/">Fiche d'exercices — Tri et recherche</a></p>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/07-listes-tri-recherche/">Aide-mémoire — Listes, recherche et tri</a>.</p>
+</blockquote>
+<h2 id="14-fichiers">14. Fichiers</h2>
+<p>Les flux standard : <code>stdin</code>, <code>stdout</code>, <code>stderr</code>. Un fichier se manipule avec <code>FILE *</code> et <code>fopen</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">"data.txt"</span><span class="p">,</span><span class="w"> </span><span class="s">"r"</span><span class="p">);</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">perror</span><span class="p">(</span><span class="s">"data.txt"</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">fgets</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="w">    </span><span class="n">fputs</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="p">);</span>
+</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a><span class="p">}</span>
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ferror</span><span class="p">(</span><span class="n">f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">perror</span><span class="p">(</span><span class="s">"lecture"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fclose</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* gérer erreur */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>La boucle teste le résultat de la lecture, pas <code>feof</code> avant la lecture. <code>feof(f)</code> ne devient vrai qu’après une lecture qui a échoué ; <code>ferror(f)</code> distingue une vraie erreur de la fin normale du fichier.
+Modes : <code>r</code> lecture, <code>w</code> écriture/écrasement, <code>a</code> ajout; suffixe <code>b</code> pour binaire (<code>rb</code>, <code>wb</code>, etc.); <code>+</code> pour lecture/écriture. Vérifier chaque ouverture, lecture, écriture et fermeture.</p>
+<ul>
+<li>Texte : <code>fgets</code>, <code>fprintf</code>, <code>fputs</code>, <code>fgetc</code>.</li>
+<li>Binaire : <code>fread</code>, <code>fwrite</code>; ces opérations transfèrent des octets, pas un format portable universel pour structures (padding, endianness, tailles des types).</li>
+<li>Copier : boucle de lecture avec tampon puis écriture.</li>
+<li>CSV simple : parser une ligne et convertir en vérifiant les erreurs; CSV réel peut contenir guillemets et séparateurs échappés, donc un simple <code>strtok</code> ne gère pas tout.</li>
+<li><code>fseek</code>, <code>ftell</code> : déplacement et position dans les fichiers, sous réserve du mode et du type de fichier.</li>
+<li>Gestion d'erreurs : vérifier <code>ferror</code>, <code>feof</code> dans la bonne logique, et les retours des fonctions.</li>
+</ul>
+<p><a href="../exercices/fiches/05_Fichiers/">Fiche d'exercices — Fichiers</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Erreur fréquente — <code>feof</code></p>
+<p><code>while (!feof(f))</code> traite une lecture échouée. Utilisez <code>while (fgets(line, sizeof line, f) != NULL)</code> et vérifiez le résultat de <code>fopen</code>.</p>
+</div>
+<blockquote>
+<p><strong>Voir aussi</strong> : <a href="aide-memoire/08-fichiers-erreurs/">Aide-mémoire — Fichiers et erreurs</a>.</p>
+</blockquote>
+<h2 id="annexes">Annexes</h2>
+<p>Les listes de vérification détaillées et les catalogues d’exercices sont regroupés dans l’<a href="annexe/">annexe</a>.</p>
+<h2 id="glossaire-express">Glossaire express</h2>
+<p>Quelques termes en texte courant ont une définition au survol (les mots dans <code>code</code> ne sont pas concernés). La <a href="../glossaire/">fiche complète</a> donne un exemple et le chapitre associé.</p>
+<h2 id="credit-et-provenance">Crédit et provenance</h2>
+<p>Support de révision réalisé à partir du cours de <strong>Tatiana Aubonnet</strong> (C, 2008), en s'appuyant principalement sur les exercices partagés par <a href="https://github.com/S-L-A-K-E-R"><strong>S-L-A-K-E-R</strong></a>, qui ont particulièrement contribué à définir les notions abordées et la structure de ce support.</p>
+<p>Adaptation, organisation et rédaction : <a href="https://github.com/1KuMo"><strong>1KuMo</strong></a>.</p>
+<p>Des outils d'intelligence artificielle ont également été utilisés pour assister la traduction, la mise en page et l'organisation du contenu.</p>
+<p>Merci à <strong>Tatiana Aubonnet</strong> pour son cours original, qui a servi de base à ce travail.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../glossaire/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Glossaire">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Glossaire
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="aide-memoire/" class="md-footer__link md-footer__link--next" aria-label="Next: Aide-mémoire C">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Aide-mémoire C
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "content.code.copy", "content.tooltips", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
