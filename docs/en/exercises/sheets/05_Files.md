@@ -1,8 +1,10 @@
 # File Handling (Algo + C)
 
-> **Course prerequisites**: [8. Strings](../../course/index.md#8-strings) · [14. Files](../../course/index.md#14-files) · [Cheat sheet — Files and common errors](../../course/cheat-sheets/08-files-errors.md).
+> **Course prerequisites**: [8. Strings](../../course/index.md#8-strings) · [9. Dynamic allocation](../../course/index.md#9-dynamic-allocation) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting) · [14. Files](../../course/index.md#14-files).
+> Complement: [Beyond the core §10](../../beyond-core/index.md#10-file-processing-strategies).
+> **Cheat sheets**: [Files and common errors](../../course/cheat-sheets/08-files-errors.md) · [Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md).
 
-> Exercise statements only. Refer to the original PDF for the accompanying material.
+> Statements only; no solutions are provided. [Source PDF](05_Files.pdf) keeps the same statements as a reference.
 
 ## Exercise 1 — Create and write to a text file
 
@@ -18,7 +20,7 @@ Statement. Copy src to dst byte by byte (buffer).
 
 ## Exercise 4 — Count lines, words, characters (wc-style)
 
-Statement. Display #lines, #words, #characters of a text file.
+Statement. Display #lines, #words, #bytes of a text file.
 
 ## Exercise 5 — Count occurrences of a pattern (text)
 
@@ -70,7 +72,7 @@ Statement. Replace `\r\n` with `\n`.
 
 ## Exercise 17 — Simple checksum (djb2) of a file
 
-Statement. Compute a 32-bit hash (djb2) of the binary stream.
+Statement. Compute a 32-bit hash (djb2) of the binary stream: `h = 5381`, then `h = h * 33u + (unsigned char)byte` for each byte.
 
 ## Exercise 18 — ASCII frequency histogram
 

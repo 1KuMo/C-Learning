@@ -1,6 +1,7 @@
 # Aide-mémoire — Pointeurs et mémoire
 
-Couvre les chapitres 7 et 9 du [cours détaillé](../index.md).
+Couvre les chapitres 7 et 9 du [cours détaillé](../index.md).  
+En-têtes : `<stdlib.h>`, `<stddef.h>`, `<stdint.h>` pour `SIZE_MAX`.
 
 ## Syntaxes essentielles
 
@@ -9,7 +10,7 @@ Couvre les chapitres 7 et 9 du [cours détaillé](../index.md).
 | `int *p = &x;` | adresse de `x` |
 | `*p = 3;` | déréférencement |
 | `p + i` | arithmétique de pointeurs |
-| `void *p = malloc(n * sizeof *p);` | allocation |
+| `int *p = malloc(n * sizeof *p);` | allocation |
 | `free(p);` | libération |
 | `realloc(p, new_size)` | redimensionnement |
 

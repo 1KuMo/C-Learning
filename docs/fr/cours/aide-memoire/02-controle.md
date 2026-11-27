@@ -1,6 +1,7 @@
 # Aide-mémoire — Conditions et boucles
 
-Couvre les chapitres 2-3 du [cours détaillé](../index.md).
+Couvre les chapitres 2-3 du [cours détaillé](../index.md).  
+En-têtes : `<stddef.h>` pour `size_t`.
 
 ## Syntaxes essentielles
 

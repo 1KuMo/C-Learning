@@ -1,6 +1,7 @@
 # Cheat sheet — Structures and callbacks
 
-Covers chapters 10-11 of the [detailed course](../index.md).
+Covers chapters 10-11 of the [detailed course](../index.md).  
+Headers: `<stdlib.h>` for `qsort`.
 
 ## Essential syntax
 
@@ -34,7 +35,7 @@ int cmp_x(const void *a, const void *b) {
 
 !!! warning "`return a - b;`"
     possible overflow.
-    Fix: `(a > b) - (a < b)`
+    Fix: `(xa > xb) - (xa < xb)` after the casts
 
 !!! warning "`pp.x` when `pp` is a pointer"
     syntax error.

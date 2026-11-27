@@ -1,6 +1,7 @@
 # Cheat sheet — Pointers and memory
 
-Covers chapters 7 and 9 of the [detailed course](../index.md).
+Covers chapters 7 and 9 of the [detailed course](../index.md).  
+Headers: `<stdlib.h>`, `<stddef.h>`, `<stdint.h>` for `SIZE_MAX`.
 
 ## Essential syntax
 
@@ -9,7 +10,7 @@ Covers chapters 7 and 9 of the [detailed course](../index.md).
 | `int *p = &x;` | address of `x` |
 | `*p = 3;` | dereference |
 | `p + i` | pointer arithmetic |
-| `void *p = malloc(n * sizeof *p);` | allocation |
+| `int *p = malloc(n * sizeof *p);` | allocation |
 | `free(p);` | release |
 | `realloc(p, new_size)` | resize |
 

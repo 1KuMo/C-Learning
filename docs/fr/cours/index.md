@@ -16,8 +16,9 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -g main.c -o main
 - `-std=c11` : utiliser C11 pour la compatibilité ; `-std=c23` convient avec un compilateur compatible C23.
 - `-Wall -Wextra -Wpedantic` : activer les avertissements utiles.
 - `-g` : informations de débogage.
+- Si le programme utilise `<math.h>` (par exemple `sqrt`), ajouter `-lm` après le nom du programme : `gcc ... main.c -o main -lm`.
 
-Le premier exemple est un programme complet. Les suivants sont des extraits : ajouter les en-têtes nécessaires (`<stdio.h>`, `<stdlib.h>`, `<stddef.h>`, `<stdint.h>`, `<string.h>`, `<limits.h>`) et placer les instructions dans une fonction.
+Le premier exemple est un programme complet. Les suivants sont des extraits : ajouter les en-têtes nécessaires (`<stdio.h>`, `<stdlib.h>`, `<stddef.h>`, `<stdint.h>`, `<string.h>`, `<limits.h>`, `<ctype.h>`, `<math.h>`) et placer les instructions dans une fonction.
 
 Un programme minimal :
 
@@ -54,7 +55,7 @@ if (scanf("%d", &n) != 1) {
 }
 printf("n = %d\n", n);
 ```
-Formats fréquents : `%d` / `%i` int, `%u` unsigned, `%ld` long, `%f` float/double à `printf`, `%lf` double à `scanf`, `%c` caractère, `%s` chaîne. Pour `printf`, un `double` se formate avec `%f`. Ne pas utiliser un format incompatible avec le type.
+Formats fréquents : `%d` / `%i` int, `%u` unsigned, `%ld` long, `%f` float/double à `printf`, `%f` float à `scanf`, `%lf` double à `scanf`, `%c` caractère, `%s` chaîne, `%zu` pour `size_t`. `size_t` est le type non signé des tailles et indices, défini dans `<stddef.h>`. Ne pas utiliser un format incompatible avec le type.
 
 ### Opérateurs
 
@@ -69,7 +70,7 @@ Attention à la division entière : `7 / 2` vaut `3`; `7.0 / 2` vaut `3.5`. Évi
 
 !!! warning "Erreur fréquente — `=` ou `==`"
     `if (x = 3)` affecte 3 puis teste la valeur ; utilisez `if (x == 3)` pour comparer.
-    Avec `scanf`, oublier `&` écrit à une adresse invalide : `scanf("%d", &x)`.
+    Avec `scanf`, `scanf("%d", x)` (sans `&`) écrit à une adresse invalide ; la forme correcte est `scanf("%d", &x)`.
 
 > **Voir aussi** : [Aide-mémoire — Bases et types](aide-memoire/01-bases.md) · [Exercices — fiche 1](../exercices/fiches/01_Variables_Si_Boucles.md).
 
@@ -100,7 +101,8 @@ do { /* corps exécuté au moins une fois */ } while (condition);
 
 ```c
 int sum = 0;
-for (int i = 1; i <= n; ++i) sum += i;
+int count = 0;
+for (int i = 1; i <= n; ++i) { sum += i; ++count; }
 ```
 
 ### Minimum, maximum et moyenne
@@ -116,6 +118,8 @@ void swap_int(int *a, int *b) {
     *b = tmp;
 }
 ```
+
+Ici `int *a` est un paramètre pointeur et `*a` désigne la valeur pointée : le détail arrive au [chapitre 7](#7-pointeurs-et-adresses).
 
 ### Chiffres d'un entier
 
@@ -326,7 +330,7 @@ Le comparateur retourne un nombre négatif, zéro ou positif. Ne pas retourner `
 [Fiche d'exercices — Callbacks et qsort](../exercices/fiches/03_Pointeurs.md)
 
 !!! warning "Erreur fréquente — comparateur `qsort`"
-    Ne retournez pas `a - b` : le résultat peut déborder. Comparez avec `(a > b) - (a < b)` et castez les `const void *`.
+    Après cast et déréférencement, ne retournez pas `x - y` : le résultat peut déborder. Utilisez `(x > y) - (x < y)`.
 
 > **Voir aussi** : [Aide-mémoire — Structures et callbacks](aide-memoire/06-structures-callbacks.md).
 
@@ -367,6 +371,8 @@ Les fonctions qui modifient la tête doivent recevoir `Node **head` ou retourner
 - Sélection : choisir le minimum de la partie non triée, `O(n²)`.
 - Insertion : insérer chaque élément dans le préfixe trié, `O(n²)` au pire, stable.
 - Bulles : échanges adjacents; arrêt anticipé si aucune permutation, `O(n²)` au pire.
+
+Les exercices 8-20 de la [fiche 6](../exercices/fiches/06_Tri-Recherche-Listes.md) supposent les méthodes ci-dessous ; lire d’abord [Aller plus loin, §§3-7](../aller-plus-loin/index.md#3-choisir-un-tri).
 
 ### Tris avancés vus dans le périmètre
 - Merge sort : diviser, trier, fusionner; `O(n log n)`, stable, mémoire auxiliaire.
@@ -413,7 +419,7 @@ Les listes de vérification détaillées et les catalogues d’exercices sont re
 
 ## Glossaire express
 
-Les termes soulignés dans cette page ont une définition au survol. La [fiche complète](../glossaire/index.md) donne un exemple et le chapitre associé.
+Quelques termes en texte courant ont une définition au survol (les mots dans `code` ne sont pas concernés). La [fiche complète](../glossaire/index.md) donne un exemple et le chapitre associé.
 
 *[char]: Type entier d’au moins 8 bits, utilisé pour les caractères et les octets.
 *[tableau]: Suite contiguë d’éléments du même type, indicée de 0 à n-1.

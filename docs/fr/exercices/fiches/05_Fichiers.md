@@ -1,8 +1,10 @@
 # Gestion de fichiers (Algo + C)
 
-> **Prérequis du cours** : [8. Chaînes de caractères](../../cours/index.md#8-chaines-de-caracteres) · [14. Fichiers](../../cours/index.md#14-fichiers) · [Aide-mémoire — Fichiers et erreurs](../../cours/aide-memoire/08-fichiers-erreurs.md).
+> **Prérequis du cours** : [8. Chaînes](../../cours/index.md#8-chaines-de-caracteres) · [9. Allocation dynamique](../../cours/index.md#9-allocation-dynamique) · [13. Recherche et tri](../../cours/index.md#13-recherche-et-tri) · [14. Fichiers](../../cours/index.md#14-fichiers).
+> Complément : [Aller plus loin §10](../../aller-plus-loin/index.md#10-fichiers-strategie-de-traitement).
+> **Aide-mémoire** : [Fichiers et erreurs](../../cours/aide-memoire/08-fichiers-erreurs.md) · [Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md).
 
-> Énoncés uniquement. Consulter le PDF original pour les compléments.
+> Énoncés sans corrigé fourni. [PDF source](05_Fichiers.pdf) : mêmes énoncés, conservé comme référence.
 
 ## Exercice 1 — Créer et écrire un fichier texte
 
@@ -18,7 +20,7 @@
 
 ## Exercice 4 — Compter lignes, mots, caractères (type wc)
 
-Énoncé. Afficher #lignes, #mots, #caractères d’un fichier texte.
+Énoncé. Afficher #lignes, #mots, #octets d’un fichier texte.
 
 ## Exercice 5 — Compter les occurrences d’un motif (texte)
 
@@ -70,7 +72,7 @@
 
 ## Exercice 17 — Checksum simple (djb2) d’un fichier
 
-Énoncé. Calculer un hash 32 bits (djb2) du flux binaire.
+Énoncé. Calculer un hash 32 bits (djb2) du flux binaire : `h = 5381` puis `h = h * 33u + (unsigned char)octet` pour chaque octet.
 
 ## Exercice 18 — Histogramme des fréquences ASCII
 

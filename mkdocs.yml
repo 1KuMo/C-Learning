@@ -1,5 +1,6 @@
 site_name: C Programming Course
 site_description: A structured C programming study guide
+site_url: https://1kumo.github.io/C-Learning/
 repo_url: https://github.com/1KuMo/C-Learning
 edit_uri: edit/main/docs/
 
@@ -35,7 +36,8 @@ theme:
     code: JetBrains Mono
 
 plugins:
-  - search
+  - search:
+      lang: [en, fr]
 
 markdown_extensions:
   - admonition
@@ -88,6 +90,7 @@ nav:
           - fr/exercices/fiches/05_Fichiers.md
           - fr/exercices/fiches/06_Tri-Recherche-Listes.md
       - Aller plus loin: fr/aller-plus-loin/index.md
+      - Licence: fr/licence.md
 
   - English:
       - Overview: en/index.md
@@ -113,3 +116,4 @@ nav:
           - en/exercises/sheets/05_Files.md
           - en/exercises/sheets/06_Sort-Search-Lists.md
       - Beyond the core: en/beyond-core/index.md
+      - License: en/license.md

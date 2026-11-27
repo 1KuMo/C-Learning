@@ -1,6 +1,7 @@
 # Aide-mémoire — Listes, recherche et tri
 
-Couvre les chapitres 12-13 du [cours détaillé](../index.md).
+Couvre les chapitres 12-13 du [cours détaillé](../index.md).  
+En-têtes : `<stdlib.h>` pour `malloc` et `free`.
 
 ## Syntaxes essentielles
 
@@ -38,9 +39,9 @@ void push_front(Node **head, int v) {
     résultat faux.
     Correction : trier d’abord
 
-!!! warning "`while (p != NULL) { p = p->next; }` sans free"
-    fuite mémoire.
-    Correction : libérer chaque maillon
+!!! warning "Abandonner la liste sans libérer les maillons"
+    fuite mémoire (le parcours lui-même est correct).
+    Correction : `while (head) { Node *n = head; head = head->next; free(n); }`
 
 ## Aller plus loin
 

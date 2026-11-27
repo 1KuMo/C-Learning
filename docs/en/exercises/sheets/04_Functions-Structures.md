@@ -1,8 +1,10 @@
 # Structures, Functions & Procedures (Algo + C)
 
-> **Course prerequisites**: [5. Functions and procedures](../../course/index.md#5-functions-and-procedures) · [10. Structures and `typedef`](../../course/index.md#10-structures-and-typedef) · [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [Cheat sheet — Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md).
+> **Course prerequisites**: [4. Arrays](../../course/index.md#4-arrays) · [5. Functions and procedures](../../course/index.md#5-functions-and-procedures) · [10. Structures and typedef](../../course/index.md#10-structures-and-typedef) · [11. Callbacks and qsort](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists).
+> Appendix: [§17 Common structures](../../course/appendix/index.md#17-common-structures-rules-and-validation).
+> **Cheat sheets**: [Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md) · [Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md).
 
-> Exercise statements only. Refer to the original PDF for the accompanying material.
+> Statements only; no solutions are provided. [Source PDF](04_Functions-Structures.pdf) keeps the same statements as a reference.
 
 ## Exercise 1 — 2D Point and Distance to the Origin
 
@@ -46,7 +48,7 @@ Statement. `typedef struct {int j,m,a;} Date;` isLeap, dayOfYear.
 
 ## Exercise 11 — RGB →-> Grayscale Levels
 
-Statement. `typedef struct {unsigned char r,g,b;} RGB;` toGray.
+Statement. `typedef struct {uint8_t r,g,b;} RGB;` toGray. State the formula, e.g. `0.299R + 0.587G + 0.114B` (specify rounding).
 
 ## Exercise 12 — Quadratic Polynomial: Evaluation
 
@@ -82,4 +84,4 @@ Statement. `typedef struct {char nom[32]; Date dn;} Person;` function `age(Perso
 
 ## Exercise 20 — Bank Account: Secure Deposit/Withdrawal
 
-Statement. `typedef struct {int id; double solde;} Compte;` depot, retrait (returns success/failure).
+Statement. `typedef struct {int id; double solde;} Compte;` deposit, withdrawal (returns success/failure). For real money, use an integer unit instead of `double`.

@@ -1,8 +1,10 @@
 # 20 Exercises — Pointers, Functions & Procedures (Algo + C)
 
-> **Course prerequisites**: [7. Pointers and addresses](../../course/index.md#7-pointers-and-addresses) · [9. Dynamic allocation](../../course/index.md#9-dynamic-allocation) · [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [Cheat sheet — Pointers and memory](../../course/cheat-sheets/05-pointers-memory.md).
+> **Course prerequisites**: [4. Arrays](../../course/index.md#4-arrays) · [7. Pointers and addresses](../../course/index.md#7-pointers-and-addresses) · [8. Strings](../../course/index.md#8-strings) · [9. Dynamic allocation](../../course/index.md#9-dynamic-allocation) · [10. Structures](../../course/index.md#10-structures-and-typedef) · [11. Callbacks and qsort](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists).
+> Complement: [Beyond the core §9](../../beyond-core/index.md#9-strings-and-parsing).
+> **Cheat sheets**: [Pointers and memory](../../course/cheat-sheets/05-pointers-memory.md) · [Arrays and strings](../../course/cheat-sheets/03-arrays-strings.md) · [Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md).
 
-> Exercise statements only. Refer to the original PDF for the accompanying material.
+> Statements only; no solutions are provided. [Source PDF](03_Pointers.pdf) keeps the same statements as a reference.
 
 ## Exercise 1 — Basic Pointer and Dereferencing
 
@@ -30,7 +32,7 @@ Statement. Write `len(s)` that counts up to the ’`\0`’ character.
 
 ## Exercise 7 — String Copy (Homemade strcpy)
 
-Statement. Write `copier(dst,src)` that copies until ’`\0`’.
+Statement. Write `copier(char *dst, size_t cap, const char *src)` copying at most `cap - 1` bytes, then appending `'\0'`.
 
 ## Exercise 8 — Counting Vowels with Pointers
 
@@ -54,7 +56,7 @@ Statement. Store an N ×N matrix in a 1D array and write `get(A,N,i,j)` and `set
 
 ## Exercise 13 — Append to Dynamic Array (Double Pointer)
 
-Statement. Write `push_back(int **T,int *n,int v)` which performs realloc and adds v.
+Statement. Write `push_back(int **T, size_t *n, size_t *cap, int v)`: grow with `realloc` if needed (handle failure), then append v.
 
 ## Exercise 14 — Apply a Function to Each Element (Callback)
 
@@ -66,7 +68,7 @@ Statement. Sort an array of integers in increasing and then decreasing order usi
 
 ## Exercise 16 — Structure and Pointer to Structure
 
-Statement. Define struct Etudiant{nom[32]; note;} and a procedure `init(E,nom,note)`.
+Statement. Define `struct Etudiant { char nom[32]; double note; };` and a procedure `init(E,nom,note)`.
 
 ## Exercise 17 — Linked List : Insert at Head
 
@@ -82,4 +84,4 @@ Statement. Write `dot(const int*A,const int*B,int n)` by iterating with pointers
 
 ## Exercise 20 — Trapezoidal Integration with Function Pointer
 
-Statement. Write `integrale(f,a,b,n)` (trapezoidal rule) where f is double `f(double)`.
+Statement. Write `integrale(f,a,b,n)` with `f` of type `double f(double)`. With `h = (b-a)/n`: `(f(a)+f(b))/2 + sum(f(a+i*h))` for i from 1 to n-1, all multiplied by h.

@@ -1,6 +1,7 @@
 # Aide-mémoire — Fonctions et récursivité
 
-Couvre les chapitres 5-6 du [cours détaillé](../index.md).
+Couvre les chapitres 5-6 du [cours détaillé](../index.md).  
+En-têtes : `<stddef.h>` pour `size_t`.
 
 ## Syntaxes essentielles
 
@@ -23,6 +24,7 @@ Couvre les chapitres 5-6 du [cours détaillé](../index.md).
 
 ```c
 void minmax(const int t[], size_t n, int *min, int *max) {
+    if (n == 0) return;
     *min = *max = t[0];
     for (size_t i = 1; i < n; i++) {
         if (t[i] < *min) *min = t[i];

@@ -1,8 +1,10 @@
 # Structures, fonctions & procédures (Algo + C)
 
-> **Prérequis du cours** : [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [10. Structures et `typedef`](../../cours/index.md#10-structures-et-typedef) · [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [Aide-mémoire — Structures et callbacks](../../cours/aide-memoire/06-structures-callbacks.md).
+> **Prérequis du cours** : [4. Tableaux](../../cours/index.md#4-tableaux) · [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [10. Structures et typedef](../../cours/index.md#10-structures-et-typedef) · [11. Callbacks et qsort](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [12. Listes chaînées](../../cours/index.md#12-listes-chainees).
+> Annexe : [§17 Structures et validations](../../cours/annexe/index.md#17-structures-courantes-regles-et-validations).
+> **Aide-mémoire** : [Structures et callbacks](../../cours/aide-memoire/06-structures-callbacks.md) · [Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md).
 
-> Énoncés uniquement. Consulter le PDF original pour les compléments.
+> Énoncés sans corrigé fourni. [PDF source](04_Fonctions-Structures.pdf) : mêmes énoncés, conservé comme référence.
 
 ## Exercice 1 — Point 2D et distance à l’origine
 
@@ -46,7 +48,7 @@
 
 ## Exercice 11 — RGB → niveaux de gris
 
-Énoncé. `typedef struct {unsigned char r,g,b;} RGB;` toGray.
+Énoncé. `typedef struct {uint8_t r,g,b;} RGB;` toGray. Préciser la formule, par exemple `0.299R + 0.587G + 0.114B` (arrondi à préciser).
 
 ## Exercice 12 — Polynôme du second degré : évaluation
 
@@ -82,4 +84,4 @@
 
 ## Exercice 20 — Compte bancaire : dépôt/retrait sécurisés
 
-Énoncé. `typedef struct {int id; double solde;} Compte;` depot, retrait (renvoie succès/échec).
+Énoncé. `typedef struct {int id; double solde;} Compte;` depot, retrait (renvoie succès/échec). Pour de l’argent réel, utiliser une unité entière plutôt que `double`.

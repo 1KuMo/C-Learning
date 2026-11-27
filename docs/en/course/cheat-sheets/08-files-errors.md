@@ -1,6 +1,7 @@
 # Cheat sheet — Files and common errors
 
-Covers chapter 14 + appendices of the [detailed course](../index.md).
+Covers chapter 14 and the appendices of the [detailed course](../index.md).  
+Headers: `<stdio.h>` for streams and `FILE`.
 
 ## Essential syntax
 
@@ -43,7 +44,7 @@ fclose(f);
     dereferencing `NULL`.
     Fix: test before use
 
-!!! warning "text mode on Windows"
+!!! warning "text mode on Windows when raw bytes are wanted"
     CRLF conversion.
     Fix: mode `"rb"`
 

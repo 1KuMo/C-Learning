@@ -1,8 +1,10 @@
 # Sorting, Searching & Lists (Algo + C)
 
-> **Course prerequisites**: [11. Library functions, callbacks, and `qsort`](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting) · [Cheat sheet — Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md).
+> **Course prerequisites**: [11. Callbacks and qsort](../../course/index.md#11-library-functions-callbacks-and-qsort) · [12. Linked lists](../../course/index.md#12-linked-lists) · [13. Searching and sorting](../../course/index.md#13-searching-and-sorting).
+> Exercises 8-20: read [Beyond the core §§3-7](../../beyond-core/index.md#3-choosing-a-sort) first (sorts, partition, heaps, selection, lists).
+> **Cheat sheets**: [Lists, searching and sorting](../../course/cheat-sheets/07-lists-sorting.md) · [Structures and callbacks](../../course/cheat-sheets/06-structs-callbacks.md).
 
-> Exercise statements only. Refer to the original PDF for the accompanying material.
+> Statements only; no solutions are provided. [Source PDF](06_Sort-Search-Lists.pdf) keeps the same statements as a reference.
 
 ## Exercise 1 — Sequential search (index or -1)
 
@@ -62,7 +64,7 @@ Task. Compact the array so that each value appears once. Return the new size.
 
 ## Exercise 15 — Target sum (two-pointer)
 
-Task. Determine whether there exist i < j such that ai + aj = S.
+Statement. Given an array sorted in increasing order, determine whether there exist i < j such that a[i] + a[j] = S.
 
 ## Exercise 16 — Linked list : insert at head & tail
 

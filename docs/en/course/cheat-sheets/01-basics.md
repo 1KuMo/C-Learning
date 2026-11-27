@@ -1,6 +1,7 @@
 # Cheat sheet — Basics and types
 
-Covers chapters 0-1 of the [detailed course](../index.md).
+Covers chapters 0-1 of the [detailed course](../index.md).  
+Headers: `<stdio.h>` for `printf` and `scanf`.
 
 ## Essential syntax
 

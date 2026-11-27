@@ -1,8 +1,9 @@
 # Assignment, Basic Algorithms and C
 
-> **Course prerequisites**: [0. Programming and compiling](../../course/index.md#0-programming-and-compiling) · [1. Variables, types, and expressions](../../course/index.md#1-variables-types-and-expressions) · [2. Conditions and loops](../../course/index.md#2-conditions-and-loops) · [3. Elementary algorithms](../../course/index.md#3-elementary-algorithms) · [Cheat sheet — Basics and types](../../course/cheat-sheets/01-basics.md).
+> **Course prerequisites**: [0. Programming and compiling](../../course/index.md#0-programming-and-compiling) · [1. Variables, types, and expressions](../../course/index.md#1-variables-types-and-expressions) · [2. Conditions and loops](../../course/index.md#2-conditions-and-loops) · [3. Elementary algorithms](../../course/index.md#3-elementary-algorithms) · [4. Arrays](../../course/index.md#4-arrays) · [8. Strings](../../course/index.md#8-strings).
+> Cheat sheets: [Basics and types](../../course/cheat-sheets/01-basics.md) · [Arrays and strings](../../course/cheat-sheets/03-arrays-strings.md).
 
-> Exercise statements only. Refer to the original PDF for the accompanying material.
+> Statements only; no solutions are provided. [Source PDF](01_Variables_IF_Loops.pdf) keeps the same statements as a reference.
 
 ## Exercise 1 — Simple display
 
@@ -42,7 +43,7 @@ Task. Read a real number x, display |x|.
 
 ## Exercise 10 — Roots of a quadratic
 
-Task. Read a, b, c, compute the discriminant ∆ = b² − 4ac and display the roots according to the sign of ∆.
+Task. Read a, b, c with a ≠ 0, compute the discriminant ∆ = b² − 4ac and display the roots according to the sign of ∆.
 
 ## Exercise 11 — Multiplication table
 
@@ -50,7 +51,7 @@ Task. Read n and display its multiplication table from 1 to 10.
 
 ## Exercise 12 — Factorial (iterative)
 
-Task. Read n ≥ 0, compute n!.
+Task. Read n with 0 ≤ n ≤ 20, compute n! in an `unsigned long long`.
 
 ## Exercise 13 — Fibonacci sequence
 

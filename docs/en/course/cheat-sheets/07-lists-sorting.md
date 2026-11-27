@@ -1,6 +1,7 @@
 # Cheat sheet — Lists, searching and sorting
 
-Covers chapters 12-13 of the [detailed course](../index.md).
+Covers chapters 12-13 of the [detailed course](../index.md).  
+Headers: `<stdlib.h>` for `malloc` and `free`.
 
 ## Essential syntax
 
@@ -38,9 +39,9 @@ void push_front(Node **head, int v) {
     wrong result.
     Fix: sort first
 
-!!! warning "traversal without `free`"
-    memory leak.
-    Fix: release each node
+!!! warning "Discarding a list without freeing its nodes"
+    memory leak (traversal itself is correct).
+    Fix: `while (head) { Node *n = head; head = head->next; free(n); }`
 
 ## See also
 

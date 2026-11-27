@@ -1,6 +1,7 @@
 # Aide-mémoire — Fichiers et erreurs fréquentes
 
-Couvre les chapitre 14 + annexes du [cours détaillé](../index.md).
+Couvre le chapitre 14 et les annexes du [cours détaillé](../index.md).  
+En-têtes : `<stdio.h>` pour les flux et `FILE`.
 
 ## Syntaxes essentielles
 
@@ -43,7 +44,7 @@ fclose(f);
     déréférencement de `NULL`.
     Correction : tester avant usage
 
-!!! warning "texte lu en mode texte sur Windows"
+!!! warning "texte lu en mode texte sur Windows alors qu’on veut les octets bruts"
     conversion CRLF.
     Correction : mode `"rb"`
 

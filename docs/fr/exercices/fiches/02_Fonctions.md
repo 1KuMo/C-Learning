@@ -1,8 +1,10 @@
 # Fonctions & Procédures (Algo + C)
 
-> **Prérequis du cours** : [1. Variables, types et expressions](../../cours/index.md#1-variables-types-et-expressions) · [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [6. Récursivité](../../cours/index.md#6-recursivite) · [8. Chaînes de caractères](../../cours/index.md#8-chaines-de-caracteres) · [Aide-mémoire — Fonctions et récursivité](../../cours/aide-memoire/04-fonctions-recursivite.md).
+> **Prérequis du cours** : [1. Variables, types et expressions](../../cours/index.md#1-variables-types-et-expressions) · [4. Tableaux](../../cours/index.md#4-tableaux) · [5. Fonctions et procédures](../../cours/index.md#5-fonctions-et-procedures) · [6. Récursivité](../../cours/index.md#6-recursivite) · [7. Pointeurs](../../cours/index.md#7-pointeurs-et-adresses) · [8. Chaînes](../../cours/index.md#8-chaines-de-caracteres) · [13. Recherche et tri](../../cours/index.md#13-recherche-et-tri).
+> Annexe : [§16 Calcul et chaînes](../../cours/annexe/index.md#16-exercices-de-calcul-et-de-chaines-a-connaitre).
+> **Aide-mémoire** : [Fonctions et récursivité](../../cours/aide-memoire/04-fonctions-recursivite.md) · [Tableaux et chaînes](../../cours/aide-memoire/03-tableaux-chaines.md) · [Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md).
 
-> Énoncés uniquement. Consulter le PDF original pour les compléments.
+> Énoncés sans corrigé fourni. [PDF source](02_Fonctions.pdf) : mêmes énoncés, conservé comme référence.
 
 ## Exercice 1 — Fonction linéaire
 
@@ -14,7 +16,7 @@
 
 ## Exercice 3 — Prédicat pair
 
-Énoncé. Écrire une fonction booléenne `est_pair(n)`.
+Énoncé. Écrire `est_pair(n)` qui renvoie 1 si n est pair, 0 sinon (ou un `bool` avec `<stdbool.h>`).
 
 ## Exercice 4 — Maximum de trois (fonction)
 
@@ -26,11 +28,11 @@
 
 ## Exercice 6 — Fibonacci (récursif)
 
-Énoncé. Écrire `fib(n)` qui retourne le n-ième terme (0,1,1,2,3,...).
+Énoncé. Écrire `fib(n)` avec `fib(0) = 0`, `fib(1) = 1` puis `fib(n) = fib(n-1) + fib(n-2)`.
 
 ## Exercice 7 — Puissance rapide (exponentiation dichotomique)
 
-Énoncé. Écrire `pow_int(a,n)` pour entiers a, n ≥ 0.
+Énoncé. Écrire `pow_int(a,n)` pour entiers a, n ≥ 0. Récurrence : `pow_int(a,0) = 1` ; si n est pair, `pow_int(a,n) = pow_int(a*a,n/2)` ; sinon `a * pow_int(a,n-1)`.
 
 ## Exercice 8 — PGCD (Euclide récursif)
 

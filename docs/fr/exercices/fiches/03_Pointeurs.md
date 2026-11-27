@@ -1,8 +1,10 @@
 # 20 Exercices — Pointeurs, Fonctions & Procédures (Algo + C)
 
-> **Prérequis du cours** : [7. Pointeurs et adresses](../../cours/index.md#7-pointeurs-et-adresses) · [9. Allocation dynamique](../../cours/index.md#9-allocation-dynamique) · [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [Aide-mémoire — Pointeurs et mémoire](../../cours/aide-memoire/05-pointeurs-memoire.md).
+> **Prérequis du cours** : [4. Tableaux](../../cours/index.md#4-tableaux) · [7. Pointeurs et adresses](../../cours/index.md#7-pointeurs-et-adresses) · [8. Chaînes](../../cours/index.md#8-chaines-de-caracteres) · [9. Allocation dynamique](../../cours/index.md#9-allocation-dynamique) · [10. Structures](../../cours/index.md#10-structures-et-typedef) · [11. Callbacks et qsort](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [12. Listes chaînées](../../cours/index.md#12-listes-chainees).
+> Complément : [Aller plus loin §9](../../aller-plus-loin/index.md#9-chaines-et-parsing).
+> **Aide-mémoire** : [Pointeurs et mémoire](../../cours/aide-memoire/05-pointeurs-memoire.md) · [Tableaux et chaînes](../../cours/aide-memoire/03-tableaux-chaines.md) · [Structures et callbacks](../../cours/aide-memoire/06-structures-callbacks.md).
 
-> Énoncés uniquement. Consulter le PDF original pour les compléments.
+> Énoncés sans corrigé fourni. [PDF source](03_Pointeurs.pdf) : mêmes énoncés, conservé comme référence.
 
 ## Exercice 1 — Pointeur de base et déréférencement
 
@@ -30,7 +32,7 @@
 
 ## Exercice 7 — Copie de chaîne (strcpy maison)
 
-Énoncé. Écrire `copier(dst,src)` qui recopie jusqu’à ’`\0`’.
+Énoncé. Écrire `copier(char *dst, size_t cap, const char *src)` qui copie au plus `cap - 1` octets puis ajoute `'\0'`.
 
 ## Exercice 8 — Compter les voyelles avec pointeurs
 
@@ -54,7 +56,7 @@
 
 ## Exercice 13 — Ajout en fin de tableau dynamique (double pointeur)
 
-Énoncé. Écrire `push_back(int **T,int *n,int v)` qui fait realloc et ajoute v.
+Énoncé. Écrire `push_back(int **T, size_t *n, size_t *cap, int v)` : agrandir avec `realloc` si nécessaire (gérer l’échec), puis ajouter v.
 
 ## Exercice 14 — Appliquer une fonction à chaque élément (callback)
 
@@ -66,7 +68,7 @@
 
 ## Exercice 16 — Structure et pointeur sur structure
 
-Énoncé. Définir struct Etudiant{nom[32]; note;} et une procédure `init(E,nom,note)`.
+Énoncé. Définir `struct Etudiant { char nom[32]; double note; };` et une procédure `init(E,nom,note)`.
 
 ## Exercice 17 — Liste chaînée : insertion en tête
 
@@ -82,4 +84,4 @@
 
 ## Exercice 20 — Intégration trapèzes avec pointeur de fonction
 
-Énoncé. Écrire `integrale(f,a,b,n)` (méthode des trapèzes) où f est double `f(double)`.
+Énoncé. Écrire `integrale(f,a,b,n)` avec `f` de type `double f(double)`. Avec `h = (b-a)/n` : `(f(a)+f(b))/2 + somme(f(a+i*h))` pour i de 1 à n-1, le tout multiplié par h.

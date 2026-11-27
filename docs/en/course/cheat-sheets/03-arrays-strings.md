@@ -1,6 +1,7 @@
 # Cheat sheet — Arrays and strings
 
-Covers chapters 4 and 8 of the [detailed course](../index.md).
+Covers chapters 4 and 8 of the [detailed course](../index.md).  
+Headers: `<string.h>` for string functions.
 
 ## Essential syntax
 
@@ -41,7 +42,7 @@ if (strlen(src) < sizeof dst) {
     Fix: `strcmp(s, "Ada") == 0`
 
 !!! warning "`char s[3] = "Ada";`"
-    no room for `\0`.
+    string too long for the array: compile-time error.
     Fix: `char s[4]`
 
 ## See also

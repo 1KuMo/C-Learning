@@ -1,8 +1,10 @@
 # Tri, Recherche & Listes (Algo + C)
 
-> **Prérequis du cours** : [11. Fonctions de bibliothèque, callbacks et `qsort`](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [12. Listes chaînées](../../cours/index.md#12-listes-chainees) · [13. Recherche et tri](../../cours/index.md#13-recherche-et-tri) · [Aide-mémoire — Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md).
+> **Prérequis du cours** : [11. Callbacks et qsort](../../cours/index.md#11-fonctions-de-bibliotheque-callbacks-et-qsort) · [12. Listes chaînées](../../cours/index.md#12-listes-chainees) · [13. Recherche et tri](../../cours/index.md#13-recherche-et-tri).
+> Exercices 8-20 : lire d’abord [Aller plus loin §§3-7](../../aller-plus-loin/index.md#3-choisir-un-tri) (tri, partition, tas, sélection, listes).
+> **Aide-mémoire** : [Listes, recherche et tri](../../cours/aide-memoire/07-listes-tri-recherche.md) · [Structures et callbacks](../../cours/aide-memoire/06-structures-callbacks.md).
 
-> Énoncés uniquement. Consulter le PDF original pour les compléments.
+> Énoncés sans corrigé fourni. [PDF source](06_Tri-Recherche-Listes.pdf) : mêmes énoncés, conservé comme référence.
 
 ## Exercice 1 — Recherche séquentielle (index ou -1)
 
@@ -62,7 +64,7 @@
 
 ## Exercice 15 — Somme cible (two-sum) par deux pointeurs
 
-Énoncé. Dire s’il existe i < j tel que ai + aj = S.
+Énoncé. Dans un tableau trié croissant, dire s’il existe i < j tel que a[i] + a[j] = S.
 
 ## Exercice 16 — Liste chaînée : insertion tête & queue
 

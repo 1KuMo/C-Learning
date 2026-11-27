@@ -14,8 +14,9 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -g main.c -o main
 - `-std=c11`: use C11 for broad compatibility; `-std=c23` is also appropriate on a C23-capable compiler.
 - `-Wall -Wextra -Wpedantic`: enable useful warnings.
 - `-g`: debugging information.
+- If the program uses `<math.h>` (for example `sqrt`), add `-lm` after the output name: `gcc ... main.c -o main -lm`.
 
-The first example is a complete program. Later examples are snippets: add the relevant headers (`<stdio.h>`, `<stdlib.h>`, `<stddef.h>`, `<stdint.h>`, `<string.h>`, `<limits.h>`) and place statements inside a function.
+The first example is a complete program. Later examples are snippets: add the relevant headers (`<stdio.h>`, `<stdlib.h>`, `<stddef.h>`, `<stdint.h>`, `<string.h>`, `<limits.h>`, `<ctype.h>`, `<math.h>`) and place statements inside a function.
 
 A minimal program:
 ```c
@@ -49,7 +50,7 @@ if (scanf("%d", &n) != 1) {
 }
 printf("n = %d\n", n);
 ```
-Common formats: `%d` int, `%u` unsigned, `%ld` long, `%f` float/double with `printf`, `%lf` double with `scanf`, `%c` character, `%s` string. With `printf`, format a `double` using `%f`. Never mismatch a format specifier and its argument type.
+Common formats: `%d` int, `%u` unsigned, `%ld` long, `%f` float/double with `printf`, `%f` float with `scanf`, `%lf` double with `scanf`, `%c` character, `%s` string, `%zu` for `size_t`. `size_t` is the unsigned type for sizes and indices, defined in `<stddef.h>`. Never mismatch a format specifier and its argument type.
 
 ### Operators
 - Arithmetic: `+ - * / %` (`%` is for integers).
@@ -63,7 +64,7 @@ Integer division: `7 / 2` is `3`; `7.0 / 2` is `3.5`. Avoid integer overflow and
 
 !!! warning "Common mistake — `=` vs `==`"
     `if (x = 3)` assigns 3 and then tests the value; use `if (x == 3)` to compare.
-    With `scanf`, omitting `&` writes to an invalid address: `scanf("%d", &x)`.
+    `scanf("%d", x)` (without `&`) writes to an invalid address; the correct form is `scanf("%d", &x)`.
 
 > **See also**: [Cheat sheet — Basics and types](cheat-sheets/01-basics.md) · [Exercises — sheet 1](../exercises/sheets/01_Variables_IF_Loops.md).
 
@@ -92,7 +93,8 @@ do { /* runs at least once */ } while (condition);
 ### Accumulate and count
 ```c
 int sum = 0;
-for (int i = 1; i <= n; ++i) sum += i;
+int count = 0;
+for (int i = 1; i <= n; ++i) { sum += i; ++count; }
 ```
 
 ### Minimum, maximum, and average
@@ -106,6 +108,8 @@ void swap_int(int *a, int *b) {
     *b = tmp;
 }
 ```
+
+Here `int *a` is a pointer parameter and `*a` is the pointed-to value; details come in [chapter 7](#7-pointers-and-addresses).
 
 ### Integer digits
 The last digit of a positive integer is `n % 10`; remove it using `n /= 10`. Handle zero and negative numbers, especially `INT_MIN`, which cannot simply be negated in an `int`.
@@ -287,7 +291,7 @@ The comparator returns a negative value, zero, or positive. Do not return `x-y` 
 [Exercise sheet — Callbacks and qsort](../exercises/sheets/03_Pointers.md)
 
 !!! warning "Common mistake — `qsort` comparator"
-    Do not return `a - b`: the result can overflow. Use `(a > b) - (a < b)` and cast the `const void *` arguments.
+    After casting and dereferencing, do not return `x - y`: the result can overflow. Use `(x > y) - (x < y)`.
 
 > **See also**: [Cheat sheet — Structures and callbacks](cheat-sheets/06-structs-callbacks.md).
 
@@ -326,6 +330,8 @@ Functions that change the head should receive `Node **head` or return the new he
 - Selection: choose minimum of unsorted part, `O(n²)`.
 - Insertion: insert each element into sorted prefix, worst-case `O(n²)`, stable.
 - Bubble: swap adjacent elements; early stop if no swap, worst-case `O(n²)`.
+
+Exercises 8-20 in [sheet 6](../exercises/sheets/06_Sort-Search-Lists.md) assume the methods below; read [Beyond the core, §§3-7](../beyond-core/index.md#3-choosing-a-sort) first.
 
 ### Advanced sorts in the exercise scope
 - Merge sort: divide, sort, merge; `O(n log n)`, stable, auxiliary memory.
@@ -370,7 +376,7 @@ The detailed checklists and exercise catalogues are collected in the [appendix](
 
 ## Quick glossary
 
-Underlined terms in this page have a tooltip. The [full glossary](../glossary/index.md) gives an example and the related chapter.
+Some terms in running text have a tooltip (words inside `code` are not affected). The [full glossary](../glossary/index.md) gives an example and the related chapter.
 
 *[char]: Integer type of at least 8 bits, used for characters and bytes.
 *[array]: Contiguous sequence of same-type elements, indexed from 0 to n-1.

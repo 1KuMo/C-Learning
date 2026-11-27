@@ -1,6 +1,7 @@
 # Cheat sheet — Functions and recursion
 
-Covers chapters 5-6 of the [detailed course](../index.md).
+Covers chapters 5-6 of the [detailed course](../index.md).  
+Headers: `<stddef.h>` for `size_t`.
 
 ## Essential syntax
 
@@ -23,6 +24,7 @@ Covers chapters 5-6 of the [detailed course](../index.md).
 
 ```c
 void minmax(const int t[], size_t n, int *min, int *max) {
+    if (n == 0) return;
     *min = *max = t[0];
     for (size_t i = 1; i < n; i++) {
         if (t[i] < *min) *min = t[i];

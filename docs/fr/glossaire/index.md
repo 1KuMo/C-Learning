@@ -1,6 +1,6 @@
 # Glossaire C
 
-Définitions courtes, exemples et liens vers le cours détaillé. Les termes définis apparaissent aussi en survol dans les pages du cours.
+Définitions courtes, exemples et liens vers le cours détaillé. Quelques termes en texte courant apparaissent aussi en survol dans le cours.
 
 ??? note "char"
     **Définition.** Type entier d’au moins 8 bits, utilisé pour les caractères et les octets.
@@ -50,8 +50,11 @@ Définitions courtes, exemples et liens vers le cours détaillé. Les termes dé
     **Définition.** Redimensionne un bloc alloué ; utilisez un pointeur temporaire et traitez la taille nulle.
 
     ```c
-    int *tmp = realloc(t, n * sizeof *t);
-    if (tmp != NULL) t = tmp;
+    if (n == 0) { free(t); t = NULL; }
+    else {
+        int *tmp = realloc(t, n * sizeof *t);
+        if (tmp != NULL) t = tmp;
+    }
     ```
 
     Voir : [9. Allocation dynamique](../cours/index.md#9-allocation-dynamique).

@@ -1,6 +1,7 @@
 # Aide-mémoire — Tableaux et chaînes
 
-Couvre les chapitres 4 et 8 du [cours détaillé](../index.md).
+Couvre les chapitres 4 et 8 du [cours détaillé](../index.md).  
+En-têtes : `<string.h>` pour les fonctions de chaîne.
 
 ## Syntaxes essentielles
 
@@ -41,7 +42,7 @@ if (strlen(src) < sizeof dst) {
     Correction : `strcmp(s, "Ada") == 0`
 
 !!! warning "`char s[3] = "Ada";`"
-    pas de place pour `\0`.
+    chaîne trop longue pour le tableau : erreur de compilation.
     Correction : `char s[4]`
 
 ## Aller plus loin

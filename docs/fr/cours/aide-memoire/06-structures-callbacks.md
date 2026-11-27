@@ -1,6 +1,7 @@
 # Aide-mémoire — Structures et callbacks
 
-Couvre les chapitres 10-11 du [cours détaillé](../index.md).
+Couvre les chapitres 10-11 du [cours détaillé](../index.md).  
+En-têtes : `<stdlib.h>` pour `qsort`.
 
 ## Syntaxes essentielles
 
@@ -34,7 +35,7 @@ int cmp_x(const void *a, const void *b) {
 
 !!! warning "`return a - b;`"
     débordement possible.
-    Correction : `(a > b) - (a < b)`
+    Correction : `(xa > xb) - (xa < xb)` après les casts
 
 !!! warning "`pp.x` avec `pp` pointeur"
     erreur de syntaxe.
