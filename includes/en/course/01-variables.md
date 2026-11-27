@@ -19,7 +19,7 @@ if (scanf("%d", &n) != 1) {
 }
 printf("n = %d\n", n);
 ```
-Common formats: `%d` int, `%u` unsigned, `%ld` long, `%f` float/double with `printf`, `%f` float with `scanf`, `%lf` double with `scanf`, `%c` character, `%s` string, `%zu` for `size_t`. `size_t` is the unsigned type for sizes and indices, defined in `<stddef.h>`. Never mismatch a format specifier and its argument type.
+Common formats: `%d` / `%i` int, `%u` unsigned, `%ld` long, `%f` float/double with `printf`, `%f` float with `scanf`, `%lf` double with `scanf`, `%c` character, `%s` string, `%zu` for `size_t`. `size_t` is the unsigned type for sizes and indices, defined in `<stddef.h>`. Never mismatch a format specifier and its argument type.
 
 ### Operators
 - Arithmetic: `+ - * / %` (`%` is for integers).
